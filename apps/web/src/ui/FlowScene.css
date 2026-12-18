@@ -1,0 +1,36 @@
+.flow-webgl {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-height: 360px;
+  background: radial-gradient(ellipse at 50% 50%, #1b314a 0, #0b1728 74%);
+}
+
+.flow-webgl canvas {
+  position: absolute !important;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.scene-label,
+.scene-caption {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  font: 9px 'DM Mono';
+  letter-spacing: 1.1px;
+  color: #aabbd0;
+  text-shadow: 0 1px 10px #07111f;
+}
+
+.contributors-label { left: 7%; top: 21%; }
+.milestones-label { right: 5%; top: 22%; text-align: right; }
+.scene-caption { left: 0; right: 0; bottom: 22px; text-align: center; color: #72e1d2; }
+
+@media (max-width: 760px) {
+  .flow-webgl { min-height: 300px; }
+  .scene-label { font-size: 8px; }
+  .milestones-label { right: 2%; top: 17%; }
+  .contributors-label { left: 2%; top: 17%; }
+}

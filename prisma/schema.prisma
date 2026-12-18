@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../apps/api/src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// Every money value is canonical base-10 wei text. Never use SQLite REAL.
+model Deployment {
+  id                 String   @id
+  chainId            String
+  factoryAddress     String
+  genesisBlockHash   String
+  deploymentBlock    BigInt
+  // New random identifier for each local deployment, including same-chain resets.
+  runId              String
+  indexedThrough     BigInt   @default(0)
+  indexedBlockHash   String?
+  createdAt          DateTime @default(now())
+  blocks             Block[]
+  events             ChainEvent[]
+  campaigns          Campaign[]
+  @@unique([chainId, genesisBlockHash, factoryAddress])
+}
+
+model Block {
+  id             String @id
+  deploymentId   String
+  number         BigInt
+  hash           String
+  parentHash     String
+  deployment     Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  @@unique([deploymentId, number])
+  @@index([deploymentId, hash])
+}
+
+model ChainEvent {
+  id             String @id
+  deploymentId   String
+  transactionHash String
+  logIndex       Int
+  blockNumber    BigInt
+  blockHash      String
+  contractAddress String
+  eventName      String
+  payloadJson    String
+  deployment     Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  @@unique([deploymentId, transactionHash, logIndex])
+  @@index([deploymentId, blockNumber, logIndex])
+  @@index([contractAddress, eventName])
+}
+
+model Campaign {
+  address          String @id
+  deploymentId     String
+  creator          String
+  title            String
+  description      String
+  category         String
+  metadataHash     String
+  goalWei          String
+  totalRaisedWei   String @default("0")
+  releasedWei      String @default("0")
+  refundableWei    String @default("0")
+  deadline         BigInt
+  status           String
+  currentMilestone Int @default(0)
+  createdBlock     BigInt
+  updatedBlock     BigInt
+  deployment       Deployment @relation(fields: [deploymentId], references: [id], onDelete: Cascade)
+  milestones       Milestone[]
+  contributions    Contribution[]
+  votes            Vote[]
+  @@index([deploymentId, status, createdBlock])
+  @@index([creator, createdBlock])
+  @@index([category, status])
+}
+
+model Milestone {
+  id               String @id
+  campaignAddress  String
+  number           Int
+  title            String
+  allocationBps    Int
+  allocationWei    String @default("0")
+  state            String
+  attempt           Int @default(0)
+  nextSubmitBy     BigInt?
+  evidenceHash     String?
+  evidenceRef      String?
+  yesWeightWei     String @default("0")
+  noWeightWei      String @default("0")
+  participationWei String @default("0")
+  campaign         Campaign @relation(fields: [campaignAddress], references: [address], onDelete: Cascade)
+  @@unique([campaignAddress, number])
+  @@index([campaignAddress, state])
+}
+
+model Contribution {
+  id              String @id
+  campaignAddress String
+  walletAddress   String
+  amountWei       String
+  transactionHash String
+  logIndex        Int
+  blockNumber     BigInt
+  campaign        Campaign @relation(fields: [campaignAddress], references: [address], onDelete: Cascade)
+  @@unique([campaignAddress, transactionHash, logIndex])
+  @@index([walletAddress, blockNumber])
+  @@index([campaignAddress, walletAddress])
+}
+
+model Vote {
+  id              String @id
+  campaignAddress String
+  walletAddress   String
+  milestoneNumber Int
+  support         Boolean
+  weightWei       String
+  transactionHash String
+  logIndex        Int
+  blockNumber     BigInt
+  campaign        Campaign @relation(fields: [campaignAddress], references: [address], onDelete: Cascade)
+  @@unique([campaignAddress, milestoneNumber, walletAddress])
+  @@unique([campaignAddress, transactionHash, logIndex])
+  @@index([walletAddress, blockNumber])
+}
+
+model CampaignDraft {
+  id             String @id
+  creator        String
+  payloadJson    String
+  metadataHash   String
+  createdAt      DateTime @default(now())
+  expiresAt      DateTime
+  publishedAddress String?
+  @@index([creator, expiresAt])
+}
+
+// Evidence bytes stay off-chain; the digest/reference is committed to the escrow.
+model EvidenceFile {
+  id              String   @id
+  campaignAddress String
+  milestoneNumber Int
+  uploader        String
+  sha256          String
+  mediaType       String
+  byteSize        Int
+  createdAt       DateTime @default(now())
+  @@index([campaignAddress, milestoneNumber, createdAt])
+  @@index([uploader, createdAt])
+}

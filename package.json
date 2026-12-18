@@ -1,0 +1,53 @@
+{
+  "name": "fundflow",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "FundFlow: local academic crowdfunding and milestone escrow demonstrator",
+  "workspaces": [
+    "apps/*",
+    "contracts",
+    "packages/*",
+    "tests/*"
+  ],
+  "scripts": {
+    "dev:chain": "npm run dev:chain --workspace @fundflow/contracts",
+    "compile:contracts": "npm run compile --workspace @fundflow/contracts",
+    "test:contracts": "npm run test --workspace @fundflow/contracts",
+    "deploy:local": "npm run compile:contracts && npm run deploy:local --workspace @fundflow/contracts && npm run export:abi --workspace @fundflow/contracts",
+    "dev:api": "npm run dev --workspace @fundflow/api",
+    "db:generate": "npm run db:generate --workspace @fundflow/api",
+    "db:migrate": "npm run db:migrate --workspace @fundflow/api",
+    "index:scan": "npm run index:scan --workspace @fundflow/api",
+    "db:validate": "npm run db:validate --workspace @fundflow/api",
+    "dev:web": "npm run dev --workspace @fundflow/web",
+    "build:web": "npm run build --workspace @fundflow/web",
+    "test": "npm run test --workspaces --if-present",
+    "test:e2e": "npm run test --workspace @fundflow/e2e",
+    "generate:academic": "node scripts/generate-academic.mjs",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "check:foundation": "npm ls --workspaces --depth=0"
+  },
+  "overrides": {
+    "abitype": {
+      "zod": "4.6.7"
+    },
+    "@prisma/config": {
+      "effect": "3.22.1"
+    },
+    "ethers": {
+      "ws": "8.23.3"
+    },
+    "pptxgenjs": {
+      "image-size": "2.4.0"
+    }
+  },
+  "engines": {
+    "node": ">=22.13.0 <23",
+    "npm": ">=10.0.0 <11"
+  },
+  "devDependencies": {
+    "docx": "9.18.0",
+    "pptxgenjs": "4.0.1"
+  }
+}

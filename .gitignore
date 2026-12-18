@@ -1,0 +1,35 @@
+# Installed packages
+node_modules/
+
+# Local-only credentials and configuration
+.env
+.env.*
+!.env.example
+
+# SQLite databases and journals
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+
+# Generated contract outputs
+contracts/artifacts/
+contracts/cache/
+contracts/typechain-types/
+
+# Build and test output
+dist/
+coverage/
+*.tsbuildinfo
+playwright-report/
+test-results/
+
+# Local uploaded evidence and logs
+var/
+*.log
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
