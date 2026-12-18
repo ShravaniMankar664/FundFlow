@@ -1,0 +1,12 @@
+.metadata-verified {
+  margin: 0 0 22px;
+  padding: 18px 22px;
+  border: 1px solid #357e6f;
+  border-radius: 14px;
+  background: linear-gradient(120deg, #0d302c, #0c1828 75%);
+}
+
+.metadata-verified .pill { margin: 0; color: #83eed4; }
+.metadata-verified h2 { margin: 15px 0 7px; font-size: 22px; }
+.metadata-verified p,.metadata-unverified { max-width: 780px; color: #aebdd0; font-size: 12px; line-height: 1.7; }
+.metadata-unverified { padding: 10px 0; }

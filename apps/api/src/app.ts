@@ -5,6 +5,7 @@ import { rateLimit } from "express-rate-limit";
 import { authRoutes } from "./auth.js";
 import { draftRoutes } from "./routes/drafts.js";
 import { evidenceRoutes } from "./routes/evidence.js";
+import { campaignMetadataRoutes } from "./routes/campaign-metadata.js";
 
 export function createApp() {
   const app = express();
@@ -25,6 +26,7 @@ export function createApp() {
   app.get("/api/health", (_req, res) => res.json({ status: "ok", authority: "blockchain", projection: "sqlite-rebuildable" }));
   authRoutes(app);
   app.use("/api/drafts", draftRoutes);
+  app.use("/api", campaignMetadataRoutes);
   app.use("/api/evidence", evidenceRoutes);
   return app;
 }

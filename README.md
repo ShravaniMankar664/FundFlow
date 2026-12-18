@@ -19,7 +19,7 @@ The contracts are the authority for money and lifecycle rules. SQLite is intende
 - A local raw event scanner with deployment identity, block checkpoints, idempotent event storage, and rollback after a detected reorganization. Campaign projection materialization and complete replay/reset acceptance tests are unfinished.
 - Academic materials: formatted DOCX report, exactly-six-slide PPTX, Markdown slide source, 100 viva questions, 30-topic beginner path, Mermaid diagrams, demo script, and genuine browser screenshots under `presentation/screenshots/`.
 
-Campaign metadata publication/verification, a complete materialized indexer, and full vote/withdrawal/refund history dashboards remain in progress. The landing page includes a lazy-loaded WebGL scene with an SVG fallback. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for verified progress and gaps.
+The raw indexer still lacks complete materialized projections, and vote/withdrawal/refund history dashboards remain in progress. Campaign creation now signs a metadata draft and verifies the factory escrow/hash before displaying campaign details as verified. The landing page includes a lazy-loaded WebGL scene with an SVG fallback. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for verified progress and gaps.
 
 ## Requirements
 
@@ -66,7 +66,7 @@ npm run db:migrate
 npm run dev:api
 ```
 
-The API listens on `http://127.0.0.1:3001`. Implemented routes include health, wallet authentication, authenticated campaign draft creation/listing, and local evidence upload/retrieval. Draft publication verification and campaign projection reads are incomplete. Uploads require SIWE session + CSRF, are limited to 5 MiB, and must be allowed image/PDF/plain-text content; campaign ownership is checked from the local escrow.
+The API listens on `http://127.0.0.1:3001`. Implemented routes include health, wallet authentication, authenticated campaign draft creation/listing/publication verification, public verified campaign metadata reads, and local evidence upload/retrieval. Campaign projection/activity reads are incomplete. Uploads require SIWE session + CSRF, are limited to 5 MiB, and must be allowed image/PDF/plain-text content; campaign ownership is checked from the local escrow.
 
 To scan the configured local deployment into SQLite, run `npm run index:scan` after deployment and database migration. The command checks chain ID/genesis identity, scans raw contract events, checkpoints empty blocks, and rolls back raw history after a detected reorganization. It does not yet materialize all campaign/contribution/milestone tables or provide a complete rebuild command.
 

@@ -132,7 +132,7 @@ FundFlow/
 
 - The local indexer in `apps/api/src/indexer/scanner.ts` scans the factory and discovered escrow logs one block at a time, records empty-block checkpoints, validates deployment identity and block continuity, and rolls back raw events/checkpoints after finding a common ancestor. It does not yet materialize the campaign, milestone, contribution, and vote projections or expose the planned campaign/activity/status read routes.
 - The existing wallet dashboard reads live contract state but does not show complete vote and transaction history.
-- Campaign drafts have canonical JSON hashes, and escrow stores an immutable metadata hash. Publication verification that compares the saved draft to the created escrow is not implemented.
+- Campaign drafts have canonical JSON hashes, and escrow stores an immutable metadata hash. The publication endpoint verifies factory membership, creator, and metadata hash before associating a draft with an escrow; public detail metadata is only returned as verified after rechecking those values. This flow has a passing browser/API/chain test.
 - Evidence upload is authorized against the on-chain creator and its digest can be committed in a separate wallet transaction. The verify page still asks for a digest rather than loading the selected campaign/milestone commitment, and that full flow lacks an end-to-end test.
 
 This diagram and layout describe the approved target architecture. Use `PROJECT_STATUS.md` and the implementation notes above for what is currently implemented and tested; target read APIs and complete event projections remain future work.

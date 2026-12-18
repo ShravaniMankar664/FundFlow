@@ -40,4 +40,4 @@
 ## Slide 6 — Conclusion and Future Scope
 - Demonstrates staged escrow, voting and contract-enforced refund rules.
 - Limitations: local prototype; evidence integrity is not evidence truth; weighted voting favors larger contributors; no independent audit.
-- Future work: reorg-aware indexer and replay, verified metadata, accessibility, independent review.
+- Future work: finish reorg-aware projection indexing/replay, complete the evidence-to-verification flow, accessibility review, independent security review.

@@ -1,5 +1,10 @@
 import { expect, test } from "@playwright/test";
 import { connectLocalWallet } from "./local-wallet.js";
+import { createPublicClient, defineChain, http } from "viem";
+import { campaignFactoryAbi, localDeployment } from "@fundflow/contract-interface";
+
+const localChain = defineChain({ id: 31337, name: "FundFlow Local", nativeCurrency: { name: "Test Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } } });
+const client = createPublicClient({ chain: localChain, transport: http() });
 
 function localDateTimeAfter(hours: number) {
   const date = new Date(Date.now() + hours * 60 * 60 * 1000);
@@ -26,6 +31,12 @@ test("creates a campaign with the connected local account and waits for its rece
   await expect(page.getByText(/metadata hash:/i)).toBeVisible();
   await page.getByRole("button", { name: /continue/i }).click();
   await expect(page.getByText(/wallet confirmation/i)).toBeVisible();
-  await page.getByRole("button", { name: /review & confirm in wallet/i }).click();
+  await page.getByRole("button", { name: /review, sign & confirm/i }).click();
   await expect(page.getByText(/confirmed in block/i)).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(/campaign metadata verified against the factory and escrow/i)).toBeVisible({ timeout: 20_000 });
+  const count = await client.readContract({ address: localDeployment.factoryAddress, abi: campaignFactoryAbi, functionName: "campaignCount" });
+  const escrow = await client.readContract({ address: localDeployment.factoryAddress, abi: campaignFactoryAbi, functionName: "campaignAt", args: [count - 1n] });
+  await page.goto(`/campaigns/${escrow}`);
+  await expect(page.getByText(/metadata verified on-chain/i)).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByRole("heading", { name: "Local demo campaign" })).toBeVisible();
 });

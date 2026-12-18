@@ -118,7 +118,7 @@ function card(slide, x, y, w, h, title, body, accent = cyan) {
   const s = pptx.addSlide(); base(s, 'Conclusion and future scope', 6); heading(s, 'Transparent rules — with honest limits.', 'What the prototype demonstrates and what it does not claim.');
   card(s, 0.72, 2.45, 3.8, 2.65, 'Demonstrated', 'Independent escrow · sequential milestones · weighted voting · fixed-pool refunds · local browser/API tests.', cyan);
   card(s, 4.78, 2.45, 3.8, 2.65, 'Limitations', 'Local prototype · not audited · hash proves byte integrity, not truth · larger contributors carry more voting weight.', blue);
-  card(s, 8.84, 2.45, 3.8, 2.65, 'Next work', 'Finish materialized indexing and reorg replay · verify published metadata · complete evidence E2E · accessibility and independent review.', 'B49AFF');
+  card(s, 8.84, 2.45, 3.8, 2.65, 'Next work', 'Finish materialized indexing and reorg replay · complete evidence E2E · accessibility and independent review.', 'B49AFF');
   s.addText('Not suitable for real funds or public deployment.', { x: 0.82, y: 5.85, w: 11.6, h: 0.36, fontSize: 14, bold: true, color: cyan, align: 'center', margin: 0 });
 }
 

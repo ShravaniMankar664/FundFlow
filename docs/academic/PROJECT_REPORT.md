@@ -134,7 +134,7 @@ Milestone allocations use basis points over total raised; integer remainder goes
 
 ### 4.7 Backend architecture
 
-Express applies security headers, CORS restrictions, JSON size limits, and rate limiting. Wallet authentication uses a nonce, signed message, domain/URI/chain/expiry checks, an HTTP-only session, and CSRF checks. Draft metadata is canonicalized and hashed. Local evidence uploads are size- and type-checked, named randomly, hashed with SHA-256, and checked against the on-chain creator before acceptance.
+Express applies security headers, CORS restrictions, JSON size limits, and rate limiting. Wallet authentication uses a nonce, signed message, domain/URI/chain/expiry checks, an HTTP-only session, and CSRF checks. Draft metadata is canonicalized and hashed. Before publication, the API verifies that the escrow was emitted by the configured factory and that creator and on-chain metadata hash match the signed-in draft; public metadata reads repeat those checks. Local evidence uploads are size- and type-checked, named randomly, hashed with SHA-256, and checked against the on-chain creator before acceptance.
 
 ### 4.8 Database design
 
@@ -160,7 +160,7 @@ The escrow uses explicit state checks, contribution-weighted voting, OpenZeppeli
 
 ### 5.2 Backend and evidence
 
-The API provides authentication, drafts, and local evidence upload/read paths. Evidence references are stored off-chain; the contract commits a bytes32 digest and reference. SHA-256 matching identifies byte changes, not truth. File storage and database are local and not production-grade distributed services.
+The API provides authentication, drafts, factory/creator/hash-verified campaign metadata publication and reads, and local evidence upload/read paths. Evidence references are stored off-chain; the contract commits a bytes32 digest and reference. SHA-256 matching identifies byte changes, not truth. File storage and database are local and not production-grade distributed services.
 
 ### 5.3 Event indexing status
 
@@ -185,7 +185,7 @@ On 18 December 2026 in the current workspace, the following checks were run:
 | `npm run compile:contracts` | Passed; Hardhat reported no contracts needed recompilation. |
 | `npm run test:contracts` | 9 passing. |
 | `npm run test --workspace @fundflow/api` | 17 tests passed across 6 files. |
-| `npm test --workspace @fundflow/e2e` | 7 passed, including local wallet campaign creation; local chain and factory were running. |
+| `npm test --workspace @fundflow/e2e` | 8 passed, including local wallet campaign creation, signed metadata draft/publication, verified public detail, evidence hash comparison, and screenshot capture; local chain, factory, and API were running. |
 | `npm run typecheck` | Passed. |
 | `npm run build:web` | Passed; Vite emitted a browser externalization warning for `node:worker_threads` imported by `ox/tempo`; the lazy WebGL chunk is 242 KB gzipped and exceeds Vite's uncompressed default chunk warning threshold. |
 | `npm audit --omit=dev` | 0 production vulnerabilities. |
@@ -210,7 +210,7 @@ This is a local prototype, not audited and not suitable for real funds. A local 
 
 ## 8. Conclusion and Future Scope
 
-FundFlow demonstrates how an Ethereum-style smart contract can enforce escrowed campaign funding, staged contributor voting, releases, and proportional refunds. It also shows the division between on-chain financial authority and off-chain application data. Future work includes finishing the event materializer and rebuild/reorg suite, verifying and publishing canonical campaign metadata, integrating evidence verification against the on-chain commitment in one complete browser/API flow, accessibility review, and independent professional security review. Public deployment would require a separate approval and review process.
+FundFlow demonstrates how an Ethereum-style smart contract can enforce escrowed campaign funding, staged contributor voting, releases, and proportional refunds. It also shows the division between on-chain financial authority and off-chain application data. Future work includes finishing the event materializer and rebuild/reorg suite, integrating evidence verification against the on-chain commitment in one complete browser/API flow, accessibility review, and independent professional security review. Public deployment would require a separate approval and review process.
 
 ## 9. References
 

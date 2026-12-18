@@ -35,7 +35,7 @@ test("capture genuine local application screens", async ({ page }) => {
 
   const count = await client.readContract({ address: localDeployment.factoryAddress, abi: campaignFactoryAbi, functionName: "campaignCount" });
   if (count > 0n) {
-    const address = await client.readContract({ address: localDeployment.factoryAddress, abi: campaignFactoryAbi, functionName: "campaignAt", args: [0n] });
+    const address = await client.readContract({ address: localDeployment.factoryAddress, abi: campaignFactoryAbi, functionName: "campaignAt", args: [count - 1n] });
     await page.goto(`/campaigns/${address}`);
     await expect(page.getByRole("heading", { name: /campaign/i }).first()).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 900 });
