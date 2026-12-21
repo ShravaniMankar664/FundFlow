@@ -1,6 +1,6 @@
 # FundFlow Presentation — Exactly Six Slides
 
-> Exactly-six-slide Markdown content source. Genuine local screenshots are available in `presentation/screenshots/`; place `screenshots/06-campaign-detail.png` on Slide 5 when exporting to an office presentation format.
+> Exactly-six-slide Markdown content source. Genuine local screenshots are available in `presentation/screenshots/`; Slide 5 uses a labeled top-viewport crop of the campaign-detail capture for readable application evidence.
 
 ## Slide 1 — Title
 **FundFlow**  
@@ -29,15 +29,9 @@
 - Vitest, Hardhat tests, Playwright
 
 ## Slide 5 — System Working
-**Flow:** Creator → Factory → Independent Escrow → Contributions → Evidence → Weighted Vote → Release or Refund
-
-**Architecture:** Browser/wallet ↔ contracts on local chain; API ↔ SQLite projection and off-chain evidence. Contract is financial authority; SQLite is rebuildable display data.
-
-**Genuine application screenshot:** `screenshots/06-campaign-detail.png`, captured from the local app by Playwright (not a mockup).
-
-**Demo:** Create campaign → contribute → submit evidence → vote → withdraw/refund.
+**Genuine application screenshot:** `screenshots/08-campaign-detail-slide-crop.png`, a labeled top-viewport crop of the Playwright capture `screenshots/06-campaign-detail.png`. It shows the campaign detail screen, metadata verification, escrow address, funding values and contribution interface. The crop does not add or alter application data.
 
 ## Slide 6 — Conclusion and Future Scope
 - Demonstrates staged escrow, voting and contract-enforced refund rules.
 - Limitations: local prototype; evidence integrity is not evidence truth; weighted voting favors larger contributors; no independent audit.
-- Future work: finish reorg-aware projection indexing/replay, complete the evidence-to-verification flow, accessibility review, independent security review.
+- Future work: durable sessions, production-grade evidence/indexer operations, accessibility review, property-based testing and independent security review.

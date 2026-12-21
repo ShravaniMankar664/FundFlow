@@ -65,7 +65,7 @@ For the local demonstration, evidence files are held in a local storage director
 
 ## Backend, database, and event indexing
 
-The Express API exposes read routes for campaign discovery, campaign detail, activity, health, and indexer status. Upload is the only planned API write path. It never decides or performs a release/refund.
+The Express API exposes read routes for campaign discovery, campaign detail, activity, health, and indexer status. Wallet-protected metadata and evidence operations write only off-chain records/files; the API never decides or performs a release/refund.
 
 Prisma/SQLite holds:
 
@@ -73,12 +73,13 @@ Prisma/SQLite holds:
 - canonical block number/hash/parent hash;
 - raw event log with chain/deployment, transaction hash, log index, block number/hash, address, event name, and decoded payload;
 - campaign and milestone projections;
-- per-contributor contribution and vote summaries where needed for display;
+- per-contributor contribution and vote projections, including vote attempt;
+- per-contributor refund claim events;
 - indexer cursor and health/freshness.
 
 Every ETH/wei field is a canonical base-10 decimal string in SQLite and TypeScript JSON; parse to `bigint` for arithmetic. Never use a JavaScript `number`, SQLite floating-point value, or SQL floating type for money.
 
-Event identity includes deployment identity, transaction hash, and log index; the stored block hash supports canonicality checks. Insert the event, update its projection, and advance the checkpoint in one database transaction. Duplicate insertion is ignored safely. On block-hash mismatch, find a common ancestor, roll back affected events/projections, and replay. A chain reset is detected even if the chain ID is reused, because the deployment identity includes chain ID, genesis hash, factory address, and a fresh local deployment run ID. Provide a full rebuild command. SQLite is a local read projection only and can always be deleted and reconstructed from the chain.
+Event identity includes deployment identity, transaction hash, and log index; the stored block hash supports canonicality checks. Event storage is idempotent, and each block checkpoint commits after its logs. Projection tables are rebuilt atomically by folding retained canonical raw logs. On block-hash mismatch, the scanner finds a common ancestor, rolls back affected events/checkpoints, rescans and rebuilds projections. A shortened chain is handled by treating unavailable block heights as orphaned. `npm run index:reset` clears local raw history and projections, then reconstructs from the configured deployment. `npm run index:verify` compares core projected values and per-wallet contribution totals against escrow reads. A chain reset is detected even if the chain ID is reused, because deployment identity includes chain ID, genesis hash, factory address, and a fresh local deployment run ID. SQLite is a local read projection only and can always be deleted and reconstructed from the chain.
 
 API controls include schema validation, restricted CORS, rate limiting, payload/upload limits, safe error responses, and security headers. Do not expose an arbitrary JSON-RPC proxy. Indexer freshness is exposed so the UI can distinguish cached data from current contract reads.
 
@@ -130,9 +131,9 @@ FundFlow/
 
 ## Current implementation notes
 
-- The local indexer in `apps/api/src/indexer/scanner.ts` scans the factory and discovered escrow logs one block at a time, records empty-block checkpoints, validates deployment identity and block continuity, and rolls back raw events/checkpoints after finding a common ancestor. It does not yet materialize the campaign, milestone, contribution, and vote projections or expose the planned campaign/activity/status read routes.
+- The local indexer in `apps/api/src/indexer/scanner.ts` scans the factory and discovered escrow logs one block at a time, records empty-block checkpoints, validates deployment identity and block continuity, rolls back after a reorg, and rebuilds campaign/milestone/contribution/vote/refund projections from canonical raw logs. It exposes reset/rescan and contract-state reconciliation commands plus paginated projection/status/activity APIs. A local rewind E2E test confirms orphan campaign projection removal and replay.
 - The existing wallet dashboard reads live contract state but does not show complete vote and transaction history.
 - Campaign drafts have canonical JSON hashes, and escrow stores an immutable metadata hash. The publication endpoint verifies factory membership, creator, and metadata hash before associating a draft with an escrow; public detail metadata is only returned as verified after rechecking those values. This flow has a passing browser/API/chain test.
-- Evidence upload is authorized against the on-chain creator and its digest can be committed in a separate wallet transaction. The verify page still asks for a digest rather than loading the selected campaign/milestone commitment, and that full flow lacks an end-to-end test.
+- Evidence upload is authorized against the on-chain creator and its digest can be committed in a separate wallet transaction. The verify page loads the live milestone commitment and only associates stored evidence after both digest and reference match. E2E coverage exercises upload, commit, lookup, matching/mismatching files, weighted approval, and creator withdrawal; truthful real-world progress still requires human judgment.
 
 This diagram and layout describe the approved target architecture. Use `PROJECT_STATUS.md` and the implementation notes above for what is currently implemented and tested; target read APIs and complete event projections remain future work.

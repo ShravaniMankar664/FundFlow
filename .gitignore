@@ -5,6 +5,23 @@ node_modules/
 .env
 .env.*
 !.env.example
+!deploy/
+!deploy/.env.*.example
+
+# Private credentials and key material
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+id_rsa
+id_ed25519
+
+# Local AI/editor support files (kept locally, not part of the application)
+apps/api/.agents/
+apps/api/.claude/
+apps/api/.windsurf/
+apps/api/skills-lock.json
 
 # SQLite databases and journals
 *.db

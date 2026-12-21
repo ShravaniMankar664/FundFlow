@@ -132,11 +132,11 @@ Each answer has a plain explanation, a formal viva response, and a FundFlow exam
 
 ## Limitations and future work
 
-81. **What is the largest limitation?** Simple: This is local, not production-ready. Formal: No public deployment or independent professional audit; some integrations remain incomplete. Example: event scanner/reorganization recovery status must be checked in status file.
+81. **What is the largest limitation?** Simple: This is local, not production-ready. Formal: No public deployment or independent professional audit; it is local-only and unaudited. Example: its tests exercise index replay but do not establish production reliability.
 82. **What is Sybil resistance?** Simple: Preventing one person from using many identities. Formal: Contribution-weighted voting does not identify beneficial owners. Example: multiple wallets may participate.
 83. **Can a large donor dominate voting?** Simple: Yes, weight follows contribution. Formal: The governance model intentionally weights by funds and therefore concentrates influence. Example: 6 ETH outweighs 4 ETH.
 84. **Why not add a DAO token?** Simple: It adds complexity outside current requirements. Formal: Approved architecture uses ETH contribution weight and avoids separate governance token. Example: no token contract exists.
-85. **What future work is sensible?** Simple: Improve reliability and usability. Formal: Complete reorg-aware indexing, metadata verification, accessibility and independent audit planning. Example: replay projection after local chain reset.
+85. **What future work is sensible?** Simple: Improve reliability and usability. Formal: Improve persistent authentication, operations, accessibility and independent review. Example: replay projection after local chain reset.
 
 ## Practical walkthrough and difficult questions
 
@@ -153,5 +153,5 @@ Each answer has a plain explanation, a formal viva response, and a FundFlow exam
 96. **What if local chain restarts?** Simple: Its state resets. Formal: Redeploy factory and synchronize deployment identity before app use. Example: rerun `npm run deploy:local`.
 97. **Why no public deployment?** Simple: Project is not audited and user scope is local. Formal: Deployment to public networks and real funds are explicitly out of scope. Example: all demo actions use local test accounts.
 98. **What did you personally learn?** Simple: How UI, contracts and backend fit together. Formal: The project demonstrates boundaries between wallet signatures, contract authorization, and rebuildable off-chain data. Example: trace one UI action through receipt and event.
-99. **What would you change after review?** Simple: Fix evidence integration and indexing, then independent review. Formal: Prioritize correctness and recoverability before adding features. Example: implement and test scanner replay/reorg behavior.
+99. **What would you change after review?** Simple: Improve operational durability and independent review. Formal: Prioritize security, recoverability and usability before adding features. Example: test persistent session recovery and broader index-provider failures.
 100. **Summarize FundFlow in one answer.** Simple: It holds contributions in separate contracts and releases stages after contributor votes. Formal: FundFlow is a local Ethereum milestone-escrow prototype with immutable allocation rules, contribution-weighted governance and proportional refund paths. Example: a campaign progresses from funding to evidence, vote and withdrawal.

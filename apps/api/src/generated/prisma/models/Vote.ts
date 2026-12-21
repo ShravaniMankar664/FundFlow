@@ -28,12 +28,14 @@ export type AggregateVote = {
 
 export type VoteAvgAggregateOutputType = {
   milestoneNumber: number | null
+  attempt: number | null
   logIndex: number | null
   blockNumber: number | null
 }
 
 export type VoteSumAggregateOutputType = {
   milestoneNumber: number | null
+  attempt: number | null
   logIndex: number | null
   blockNumber: bigint | null
 }
@@ -43,6 +45,7 @@ export type VoteMinAggregateOutputType = {
   campaignAddress: string | null
   walletAddress: string | null
   milestoneNumber: number | null
+  attempt: number | null
   support: boolean | null
   weightWei: string | null
   transactionHash: string | null
@@ -55,6 +58,7 @@ export type VoteMaxAggregateOutputType = {
   campaignAddress: string | null
   walletAddress: string | null
   milestoneNumber: number | null
+  attempt: number | null
   support: boolean | null
   weightWei: string | null
   transactionHash: string | null
@@ -67,6 +71,7 @@ export type VoteCountAggregateOutputType = {
   campaignAddress: number
   walletAddress: number
   milestoneNumber: number
+  attempt: number
   support: number
   weightWei: number
   transactionHash: number
@@ -78,12 +83,14 @@ export type VoteCountAggregateOutputType = {
 
 export type VoteAvgAggregateInputType = {
   milestoneNumber?: true
+  attempt?: true
   logIndex?: true
   blockNumber?: true
 }
 
 export type VoteSumAggregateInputType = {
   milestoneNumber?: true
+  attempt?: true
   logIndex?: true
   blockNumber?: true
 }
@@ -93,6 +100,7 @@ export type VoteMinAggregateInputType = {
   campaignAddress?: true
   walletAddress?: true
   milestoneNumber?: true
+  attempt?: true
   support?: true
   weightWei?: true
   transactionHash?: true
@@ -105,6 +113,7 @@ export type VoteMaxAggregateInputType = {
   campaignAddress?: true
   walletAddress?: true
   milestoneNumber?: true
+  attempt?: true
   support?: true
   weightWei?: true
   transactionHash?: true
@@ -117,6 +126,7 @@ export type VoteCountAggregateInputType = {
   campaignAddress?: true
   walletAddress?: true
   milestoneNumber?: true
+  attempt?: true
   support?: true
   weightWei?: true
   transactionHash?: true
@@ -216,6 +226,7 @@ export type VoteGroupByOutputType = {
   campaignAddress: string
   walletAddress: string
   milestoneNumber: number
+  attempt: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -251,6 +262,7 @@ export type VoteWhereInput = {
   campaignAddress?: Prisma.StringFilter<"Vote"> | string
   walletAddress?: Prisma.StringFilter<"Vote"> | string
   milestoneNumber?: Prisma.IntFilter<"Vote"> | number
+  attempt?: Prisma.IntFilter<"Vote"> | number
   support?: Prisma.BoolFilter<"Vote"> | boolean
   weightWei?: Prisma.StringFilter<"Vote"> | string
   transactionHash?: Prisma.StringFilter<"Vote"> | string
@@ -264,6 +276,7 @@ export type VoteOrderByWithRelationInput = {
   campaignAddress?: Prisma.SortOrder
   walletAddress?: Prisma.SortOrder
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   support?: Prisma.SortOrder
   weightWei?: Prisma.SortOrder
   transactionHash?: Prisma.SortOrder
@@ -274,7 +287,7 @@ export type VoteOrderByWithRelationInput = {
 
 export type VoteWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  campaignAddress_milestoneNumber_walletAddress?: Prisma.VoteCampaignAddressMilestoneNumberWalletAddressCompoundUniqueInput
+  campaignAddress_milestoneNumber_attempt_walletAddress?: Prisma.VoteCampaignAddressMilestoneNumberAttemptWalletAddressCompoundUniqueInput
   campaignAddress_transactionHash_logIndex?: Prisma.VoteCampaignAddressTransactionHashLogIndexCompoundUniqueInput
   AND?: Prisma.VoteWhereInput | Prisma.VoteWhereInput[]
   OR?: Prisma.VoteWhereInput[]
@@ -282,19 +295,21 @@ export type VoteWhereUniqueInput = Prisma.AtLeast<{
   campaignAddress?: Prisma.StringFilter<"Vote"> | string
   walletAddress?: Prisma.StringFilter<"Vote"> | string
   milestoneNumber?: Prisma.IntFilter<"Vote"> | number
+  attempt?: Prisma.IntFilter<"Vote"> | number
   support?: Prisma.BoolFilter<"Vote"> | boolean
   weightWei?: Prisma.StringFilter<"Vote"> | string
   transactionHash?: Prisma.StringFilter<"Vote"> | string
   logIndex?: Prisma.IntFilter<"Vote"> | number
   blockNumber?: Prisma.BigIntFilter<"Vote"> | bigint | number
   campaign?: Prisma.XOR<Prisma.CampaignScalarRelationFilter, Prisma.CampaignWhereInput>
-}, "id" | "campaignAddress_milestoneNumber_walletAddress" | "campaignAddress_transactionHash_logIndex">
+}, "id" | "campaignAddress_milestoneNumber_attempt_walletAddress" | "campaignAddress_transactionHash_logIndex">
 
 export type VoteOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   campaignAddress?: Prisma.SortOrder
   walletAddress?: Prisma.SortOrder
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   support?: Prisma.SortOrder
   weightWei?: Prisma.SortOrder
   transactionHash?: Prisma.SortOrder
@@ -315,6 +330,7 @@ export type VoteScalarWhereWithAggregatesInput = {
   campaignAddress?: Prisma.StringWithAggregatesFilter<"Vote"> | string
   walletAddress?: Prisma.StringWithAggregatesFilter<"Vote"> | string
   milestoneNumber?: Prisma.IntWithAggregatesFilter<"Vote"> | number
+  attempt?: Prisma.IntWithAggregatesFilter<"Vote"> | number
   support?: Prisma.BoolWithAggregatesFilter<"Vote"> | boolean
   weightWei?: Prisma.StringWithAggregatesFilter<"Vote"> | string
   transactionHash?: Prisma.StringWithAggregatesFilter<"Vote"> | string
@@ -326,6 +342,7 @@ export type VoteCreateInput = {
   id: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -339,6 +356,7 @@ export type VoteUncheckedCreateInput = {
   campaignAddress: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -350,6 +368,7 @@ export type VoteUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -363,6 +382,7 @@ export type VoteUncheckedUpdateInput = {
   campaignAddress?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -375,6 +395,7 @@ export type VoteCreateManyInput = {
   campaignAddress: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -386,6 +407,7 @@ export type VoteUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -398,6 +420,7 @@ export type VoteUncheckedUpdateManyInput = {
   campaignAddress?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -415,9 +438,10 @@ export type VoteOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type VoteCampaignAddressMilestoneNumberWalletAddressCompoundUniqueInput = {
+export type VoteCampaignAddressMilestoneNumberAttemptWalletAddressCompoundUniqueInput = {
   campaignAddress: string
   milestoneNumber: number
+  attempt: number
   walletAddress: string
 }
 
@@ -432,6 +456,7 @@ export type VoteCountOrderByAggregateInput = {
   campaignAddress?: Prisma.SortOrder
   walletAddress?: Prisma.SortOrder
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   support?: Prisma.SortOrder
   weightWei?: Prisma.SortOrder
   transactionHash?: Prisma.SortOrder
@@ -441,6 +466,7 @@ export type VoteCountOrderByAggregateInput = {
 
 export type VoteAvgOrderByAggregateInput = {
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   logIndex?: Prisma.SortOrder
   blockNumber?: Prisma.SortOrder
 }
@@ -450,6 +476,7 @@ export type VoteMaxOrderByAggregateInput = {
   campaignAddress?: Prisma.SortOrder
   walletAddress?: Prisma.SortOrder
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   support?: Prisma.SortOrder
   weightWei?: Prisma.SortOrder
   transactionHash?: Prisma.SortOrder
@@ -462,6 +489,7 @@ export type VoteMinOrderByAggregateInput = {
   campaignAddress?: Prisma.SortOrder
   walletAddress?: Prisma.SortOrder
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   support?: Prisma.SortOrder
   weightWei?: Prisma.SortOrder
   transactionHash?: Prisma.SortOrder
@@ -471,6 +499,7 @@ export type VoteMinOrderByAggregateInput = {
 
 export type VoteSumOrderByAggregateInput = {
   milestoneNumber?: Prisma.SortOrder
+  attempt?: Prisma.SortOrder
   logIndex?: Prisma.SortOrder
   blockNumber?: Prisma.SortOrder
 }
@@ -525,6 +554,7 @@ export type VoteCreateWithoutCampaignInput = {
   id: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -536,6 +566,7 @@ export type VoteUncheckedCreateWithoutCampaignInput = {
   id: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -576,6 +607,7 @@ export type VoteScalarWhereInput = {
   campaignAddress?: Prisma.StringFilter<"Vote"> | string
   walletAddress?: Prisma.StringFilter<"Vote"> | string
   milestoneNumber?: Prisma.IntFilter<"Vote"> | number
+  attempt?: Prisma.IntFilter<"Vote"> | number
   support?: Prisma.BoolFilter<"Vote"> | boolean
   weightWei?: Prisma.StringFilter<"Vote"> | string
   transactionHash?: Prisma.StringFilter<"Vote"> | string
@@ -587,6 +619,7 @@ export type VoteCreateManyCampaignInput = {
   id: string
   walletAddress: string
   milestoneNumber: number
+  attempt?: number
   support: boolean
   weightWei: string
   transactionHash: string
@@ -598,6 +631,7 @@ export type VoteUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -609,6 +643,7 @@ export type VoteUncheckedUpdateWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -620,6 +655,7 @@ export type VoteUncheckedUpdateManyWithoutCampaignInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   walletAddress?: Prisma.StringFieldUpdateOperationsInput | string
   milestoneNumber?: Prisma.IntFieldUpdateOperationsInput | number
+  attempt?: Prisma.IntFieldUpdateOperationsInput | number
   support?: Prisma.BoolFieldUpdateOperationsInput | boolean
   weightWei?: Prisma.StringFieldUpdateOperationsInput | string
   transactionHash?: Prisma.StringFieldUpdateOperationsInput | string
@@ -634,6 +670,7 @@ export type VoteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   campaignAddress?: boolean
   walletAddress?: boolean
   milestoneNumber?: boolean
+  attempt?: boolean
   support?: boolean
   weightWei?: boolean
   transactionHash?: boolean
@@ -647,6 +684,7 @@ export type VoteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   campaignAddress?: boolean
   walletAddress?: boolean
   milestoneNumber?: boolean
+  attempt?: boolean
   support?: boolean
   weightWei?: boolean
   transactionHash?: boolean
@@ -660,6 +698,7 @@ export type VoteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   campaignAddress?: boolean
   walletAddress?: boolean
   milestoneNumber?: boolean
+  attempt?: boolean
   support?: boolean
   weightWei?: boolean
   transactionHash?: boolean
@@ -673,6 +712,7 @@ export type VoteSelectScalar = {
   campaignAddress?: boolean
   walletAddress?: boolean
   milestoneNumber?: boolean
+  attempt?: boolean
   support?: boolean
   weightWei?: boolean
   transactionHash?: boolean
@@ -680,7 +720,7 @@ export type VoteSelectScalar = {
   blockNumber?: boolean
 }
 
-export type VoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignAddress" | "walletAddress" | "milestoneNumber" | "support" | "weightWei" | "transactionHash" | "logIndex" | "blockNumber", ExtArgs["result"]["vote"]>
+export type VoteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "campaignAddress" | "walletAddress" | "milestoneNumber" | "attempt" | "support" | "weightWei" | "transactionHash" | "logIndex" | "blockNumber", ExtArgs["result"]["vote"]>
 export type VoteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   campaign?: boolean | Prisma.CampaignDefaultArgs<ExtArgs>
 }
@@ -701,6 +741,7 @@ export type $VotePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     campaignAddress: string
     walletAddress: string
     milestoneNumber: number
+    attempt: number
     support: boolean
     weightWei: string
     transactionHash: string
@@ -1134,6 +1175,7 @@ export interface VoteFieldRefs {
   readonly campaignAddress: Prisma.FieldRef<"Vote", 'String'>
   readonly walletAddress: Prisma.FieldRef<"Vote", 'String'>
   readonly milestoneNumber: Prisma.FieldRef<"Vote", 'Int'>
+  readonly attempt: Prisma.FieldRef<"Vote", 'Int'>
   readonly support: Prisma.FieldRef<"Vote", 'Boolean'>
   readonly weightWei: Prisma.FieldRef<"Vote", 'String'>
   readonly transactionHash: Prisma.FieldRef<"Vote", 'String'>

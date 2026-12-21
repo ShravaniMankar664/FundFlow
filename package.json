@@ -19,14 +19,19 @@
     "db:generate": "npm run db:generate --workspace @fundflow/api",
     "db:migrate": "npm run db:migrate --workspace @fundflow/api",
     "index:scan": "npm run index:scan --workspace @fundflow/api",
+    "index:reset": "npm run index:reset --workspace @fundflow/api",
+    "index:verify": "npm run index:verify --workspace @fundflow/api",
     "db:validate": "npm run db:validate --workspace @fundflow/api",
     "dev:web": "npm run dev --workspace @fundflow/web",
     "build:web": "npm run build --workspace @fundflow/web",
+    "build": "npm run typecheck && npm run build:web",
     "test": "npm run test --workspaces --if-present",
     "test:e2e": "npm run test --workspace @fundflow/e2e",
-    "generate:academic": "node scripts/generate-academic.mjs",
+    "generate:academic": "npm run render:academic-diagrams && node scripts/generate-academic.mjs",
     "typecheck": "npm run typecheck --workspaces --if-present",
-    "check:foundation": "npm ls --workspaces --depth=0"
+    "check:foundation": "npm ls --workspaces --depth=0",
+    "render:academic-diagrams": "node scripts/render-academic-diagrams.mjs && node scripts/render-diagram-pngs.mjs",
+    "generate:report-pdf": "node scripts/render-report-pdf.mjs"
   },
   "overrides": {
     "abitype": {

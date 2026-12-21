@@ -6,12 +6,14 @@ import { authRoutes } from "./auth.js";
 import { draftRoutes } from "./routes/drafts.js";
 import { evidenceRoutes } from "./routes/evidence.js";
 import { campaignMetadataRoutes } from "./routes/campaign-metadata.js";
+import { indexedCampaignRoutes } from "./routes/indexed-campaigns.js";
+import { allowedWebOrigins } from "./origins.js";
 
 export function createApp() {
   const app = express();
   app.disable("x-powered-by");
   app.use(helmet());
-  app.use(cors({ origin: process.env.WEB_ORIGIN ?? "http://localhost:5173", credentials: true }));
+  app.use(cors({ origin: allowedWebOrigins, credentials: true }));
   app.use(express.json({ limit: "64kb" }));
   app.use((req, _res, next) => {
     const cookies: Record<string, string> = {};
@@ -27,6 +29,7 @@ export function createApp() {
   authRoutes(app);
   app.use("/api/drafts", draftRoutes);
   app.use("/api", campaignMetadataRoutes);
+  app.use("/api", indexedCampaignRoutes);
   app.use("/api/evidence", evidenceRoutes);
   return app;
 }

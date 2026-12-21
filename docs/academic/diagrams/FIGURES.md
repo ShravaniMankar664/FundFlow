@@ -1,8 +1,8 @@
 # Numbered Diagram Sources
 
-These Mermaid figures describe the implemented design and are diagrams, not screenshots or proof of test execution. Render each block with Mermaid-compatible tooling, keep captions, and cite figures in report text. Adapt the ER figure to show the current schema accurately; `CampaignDraft` and `EvidenceFile` are not foreign-key linked to `Campaign` in the current Prisma schema.
+These Mermaid blocks and the generated class figure are the editable design sources for the report’s chapter-numbered Figures 5.1–5.6 and 6.1–6.6. Rendered SVG/PNG asset filenames retain `figure-1-<asset>` for compatibility. These diagrams explain the implementation and are not screenshots or test proof. The ER drawing shows principal relations; `CampaignDraft` and `EvidenceFile` are independently keyed and are not foreign-key linked to `Campaign` in the current Prisma schema.
 
-## Figure 1.1 — System Architecture
+## Figure 6.1 — System Architecture (rendered asset 1)
 ```mermaid
 flowchart LR
   User[Creator or contributor] --> Browser[React + TypeScript browser]
@@ -14,12 +14,12 @@ flowchart LR
   API --> SQLite[(Prisma + SQLite)]
   API --> Files[Local evidence files]
   Chain --> Events[Contract logs]
-  Events --> Indexer[Raw event scanner]
+  Events --> Indexer[Reorg-aware event indexer]
   Indexer --> SQLite
   Escrow -->|Financial authority| Chain
 ```
 
-## Figure 1.2 — Use-Case Diagram
+## Figure 5.1 — Use-Case Diagram (rendered asset 2)
 ```mermaid
 flowchart LR
   Creator[Creator] --> Create((Create campaign))
@@ -40,7 +40,7 @@ flowchart LR
   Halt --> Contract
 ```
 
-## Figure 1.3 — DFD Level 0 (Context Diagram)
+## Figure 5.2 — DFD Level 0 (Context Diagram; rendered asset 3)
 ```mermaid
 flowchart LR
   Creator[Creator] -->|Terms, evidence, withdrawal request| FF((FundFlow system))
@@ -52,7 +52,7 @@ flowchart LR
   Chain -->|Contract state and receipts| FF
 ```
 
-## Figure 1.4 — DFD Level 1
+## Figure 5.3 — DFD Level 1 (rendered asset 4)
 ```mermaid
 flowchart LR
   Creator --> P1[1. Create campaign]
@@ -69,11 +69,11 @@ flowchart LR
   E --> P5[5. Release or halt/refund]
   P5 --> Wallet[Creator/contributor wallet]
   E --> Logs[Events]
-  Logs --> P6[6. Index raw logs]
-  P6 --> DB[(SQLite projection)]
+  Logs --> P6[6. Index, project and reconcile]
+  P6 --> DB[(SQLite read projection)]
 ```
 
-## Figure 1.5 — ER Diagram (Current Schema)
+## Figure 5.4 — ER Diagram (Current Schema; rendered asset 5)
 ```mermaid
 erDiagram
   Deployment ||--o{ Block : records
@@ -82,6 +82,7 @@ erDiagram
   Campaign ||--o{ Milestone : has
   Campaign ||--o{ Contribution : receives
   Campaign ||--o{ Vote : records
+  Campaign ||--o{ RefundClaim : records
   Deployment {
     string id PK
     string chainId
@@ -95,34 +96,50 @@ erDiagram
   Campaign { string address PK; string creator; string metadataHash; string goalWei; string status }
   Milestone { string id PK; int number; int allocationBps; string state }
   Contribution { string id PK; string walletAddress; string amountWei; string transactionHash }
-  Vote { string id PK; string walletAddress; boolean support; string weightWei }
+  Vote { string id PK; string walletAddress; int attempt; boolean support; string weightWei }
+  RefundClaim { string id PK; string walletAddress; string amountWei; string transactionHash }
   CampaignDraft { string id PK; string creator; string metadataHash; datetime expiresAt }
   EvidenceFile { string id PK; string campaignAddress; int milestoneNumber; string sha256 }
 ```
 
-## Figure 1.6 — Smart-Contract Architecture
+## Figure 6.2 — FundFlow Contract Class Diagram (rendered asset 12)
 ```mermaid
 classDiagram
   class CampaignFactory {
     +createCampaign(goal, deadline, metadataHash, titles, allocationsBps)
     +campaignCount()
     +campaignAt(index)
-    +CampaignCreated event
+    +campaignCountByCreator(creator)
+    -campaigns: address[]
+    -campaignsByCreator: mapping(address => address[])
   }
   class FundFlowEscrow {
+    +creator: address payable
+    +goal: uint256
+    +deadline: uint64
+    +metadataHash: bytes32
+    +state: State
+    +totalRaised: uint256
     +contribute()
     +finalizeFunding()
     +submitEvidence(hash, reference)
     +vote(approve)
-    +finalizeVote()
     +withdrawCreatorFunds()
     +claimRefund()
-    +immutable creator/goal/deadline/schedule
   }
   CampaignFactory ..> FundFlowEscrow : deploys one per campaign
 ```
 
-## Figure 1.7 — Campaign State Diagram
+## Figure 6.3 — Smart-Contract Architecture (rendered asset 6)
+```mermaid
+flowchart LR
+  Creator[Creator supplies fixed terms] --> Factory[CampaignFactory validates and deploys]
+  Factory -->|One independent instance per campaign| EscrowA[FundFlowEscrow A]
+  Factory -->|One independent instance per campaign| EscrowB[FundFlowEscrow B]
+  Factory -->|CampaignCreated address and commitment| Events[Factory events]
+```
+
+## Figure 5.6 — Campaign State Diagram (rendered asset 7)
 ```mermaid
 stateDiagram-v2
   [*] --> Funding
@@ -135,7 +152,7 @@ stateDiagram-v2
   Halted --> RefundClaims: fixed refund pool enabled
 ```
 
-## Figure 1.8 — Milestone Activity Diagram
+## Figure 5.5 — Milestone Activity Diagram (rendered asset 8)
 ```mermaid
 flowchart TD
   Start([Funding succeeds]) --> Deadline[Start submission window]
@@ -153,7 +170,7 @@ flowchart TD
   Decide -->|No, second attempt| Halt
 ```
 
-## Figure 1.9 — Milestone Voting Sequence
+## Figure 6.4 — Milestone Voting Sequence (rendered asset 9)
 ```mermaid
 sequenceDiagram
   participant Creator
@@ -171,7 +188,7 @@ sequenceDiagram
   Creator->>Escrow: withdrawCreatorFunds()
 ```
 
-## Figure 1.10 — Refund Sequence
+## Figure 6.5 — Refund Sequence (rendered asset 10)
 ```mermaid
 sequenceDiagram
   participant Caller
@@ -184,7 +201,7 @@ sequenceDiagram
   Escrow-->>Contributor: Transfer ETH
 ```
 
-## Figure 1.11 — Evidence Verification Sequence
+## Figure 6.6 — Evidence Verification Sequence (rendered asset 11)
 ```mermaid
 sequenceDiagram
   participant Creator

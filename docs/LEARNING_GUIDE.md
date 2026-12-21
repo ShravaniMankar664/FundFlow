@@ -48,7 +48,7 @@ The `hasVoted` mapping prevents a second vote during the same attempt. When a fi
 
 An event is a public log emitted by a contract. Events help a backend build a searchable display history. They do not replace contract storage when a transaction needs to make a financial decision.
 
-A cryptographic hash is a short fingerprint of file bytes. Changing one byte normally produces a different fingerprint. FundFlow's `/verify` page compares a selected file's SHA-256 hash with a hash entered by the user. A match proves that those file bytes match the committed digest; it does **not** prove the file is truthful or the project work happened.
+A cryptographic hash is a short fingerprint of file bytes. Changing one byte normally produces a different fingerprint. FundFlow stores a file after authenticated upload, commits its SHA-256 digest and reference from the creator's wallet, then reads the live milestone commitment for `/verify`. A match proves that those file bytes match the committed digest; it does **not** prove the file is truthful or the project work happened.
 
 ## 6. Reentrancy and safe payments
 
@@ -72,7 +72,7 @@ In `apps/web/src/ui/App.tsx`, inspect `Explore`, `Detail`, `Create`, and `Dashbo
 
 The Express API validates request bodies and uses an EIP-4361-compatible wallet-signature flow. A random single-use nonce prevents replaying an old sign-in. The server checks the message's domain, URI, chain, wallet and expiry, then sets an HTTP-only session cookie. A CSRF token protects state-changing requests.
 
-Prisma defines the SQLite tables in `prisma/schema.prisma`. `CampaignDraft` is off-chain metadata; `Deployment`, `Block` and `ChainEvent` support chain indexing. The event-store core is in `apps/api/src/indexer/store.ts`; the raw scanner is `apps/api/src/indexer/scanner.ts`. It checks deployment identity and block continuity, stores empty-block checkpoints, and rolls back orphaned raw logs. Full campaign projection materialization and rebuild/reset acceptance tests are still incomplete. See the [30-topic beginner path](LEARNING_PATH_30_TOPICS.md) for an analogy, code example, and viva response for each requested technology concept.
+Prisma defines the SQLite tables in `prisma/schema.prisma`. `CampaignDraft` is off-chain metadata; `Deployment`, `Block` and `ChainEvent` support chain indexing. The event store is in `apps/api/src/indexer/store.ts`, the scanner in `apps/api/src/indexer/scanner.ts`, and replay-derived projections in `apps/api/src/indexer/projector.ts`. Run `npm run index:scan` to catch up, `npm run index:verify` to compare projections with escrow reads, or `npm run index:reset` to clear local index records and reconstruct them. The reorg E2E test rewinds a local block containing a campaign-creation event and checks its orphan projection is removed. See the [30-topic beginner path](LEARNING_PATH_30_TOPICS.md) for an analogy, code example, and viva response for each requested technology concept.
 
 ## 10. What to say in the viva
 

@@ -38,7 +38,7 @@ Solidity, OpenZeppelin, Hardhat 3, React 19, TypeScript, Vite, Wagmi, Viem, Reac
 
 ## Current results
 
-On 18 December 2026, the local checks passed: 9 contract tests, 17 API tests, 8 browser tests, workspace typecheck, contract compilation, and the production web build. Browser tests include signed campaign metadata publication and a verified public detail read. The production-only npm audit reported zero vulnerabilities. The full development audit reports 12 high-severity Hardhat/Zod dependency paths. The raw event scanner was exercised on a local chain; full materialized projections, reset/reorg replay acceptance tests, and the complete browser/API/contract evidence flow remain unfinished.
+On 18 December 2026, the local checks passed: 9 contract tests, 18 API tests, 12 browser tests, workspace typecheck, contract compilation, and the production web build. Browser tests include signed campaign metadata publication and a verified public detail read. The production-only npm audit reported zero vulnerabilities. The full development audit reports 12 high-severity Hardhat/Zod dependency paths. The final local scan indexed through block 106: 101 events, 19 campaigns, 16 contributions, 8 votes and 5 refunds; live-state reconciliation reported no mismatches. Reset/replay and an orphan-block rollback are tested. Browser acceptance covers evidence upload, on-chain commitment, retrieval, match/mismatch, voting and withdrawal, plus failed-campaign refunds and local reorg rollback.
 
 ## Scope and limitations
 
@@ -46,4 +46,4 @@ Local simulated ETH only. No public deployment, independent audit, real-world pr
 
 ## Conclusion and future work
 
-FundFlow demonstrates separate contract escrows, sequential milestone decisions, and contract-enforced proportional refunds. Future work is to finish projection materialization and rebuild/reorg testing, test upload-to-commit-to-verification end to end, perform an accessibility review, and obtain independent security review before any consideration of real funds.
+FundFlow demonstrates separate contract escrows, sequential milestone decisions, and contract-enforced proportional refunds. Future work includes durable authentication, production-grade evidence and indexing operations, accessibility review, property-based testing, and independent security review before any consideration of real funds.

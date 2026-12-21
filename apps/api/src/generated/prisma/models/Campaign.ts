@@ -320,6 +320,7 @@ export type CampaignWhereInput = {
   milestones?: Prisma.MilestoneListRelationFilter
   contributions?: Prisma.ContributionListRelationFilter
   votes?: Prisma.VoteListRelationFilter
+  refundClaims?: Prisma.RefundClaimListRelationFilter
 }
 
 export type CampaignOrderByWithRelationInput = {
@@ -343,6 +344,7 @@ export type CampaignOrderByWithRelationInput = {
   milestones?: Prisma.MilestoneOrderByRelationAggregateInput
   contributions?: Prisma.ContributionOrderByRelationAggregateInput
   votes?: Prisma.VoteOrderByRelationAggregateInput
+  refundClaims?: Prisma.RefundClaimOrderByRelationAggregateInput
 }
 
 export type CampaignWhereUniqueInput = Prisma.AtLeast<{
@@ -369,6 +371,7 @@ export type CampaignWhereUniqueInput = Prisma.AtLeast<{
   milestones?: Prisma.MilestoneListRelationFilter
   contributions?: Prisma.ContributionListRelationFilter
   votes?: Prisma.VoteListRelationFilter
+  refundClaims?: Prisma.RefundClaimListRelationFilter
 }, "address">
 
 export type CampaignOrderByWithAggregationInput = {
@@ -437,6 +440,7 @@ export type CampaignCreateInput = {
   milestones?: Prisma.MilestoneCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateInput = {
@@ -459,6 +463,7 @@ export type CampaignUncheckedCreateInput = {
   milestones?: Prisma.MilestoneUncheckedCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionUncheckedCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteUncheckedCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUpdateInput = {
@@ -481,6 +486,7 @@ export type CampaignUpdateInput = {
   milestones?: Prisma.MilestoneUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateInput = {
@@ -503,6 +509,7 @@ export type CampaignUncheckedUpdateInput = {
   milestones?: Prisma.MilestoneUncheckedUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUncheckedUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUncheckedUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyInput = {
@@ -731,6 +738,20 @@ export type CampaignUpdateOneRequiredWithoutVotesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutVotesInput, Prisma.CampaignUpdateWithoutVotesInput>, Prisma.CampaignUncheckedUpdateWithoutVotesInput>
 }
 
+export type CampaignCreateNestedOneWithoutRefundClaimsInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutRefundClaimsInput, Prisma.CampaignUncheckedCreateWithoutRefundClaimsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutRefundClaimsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+}
+
+export type CampaignUpdateOneRequiredWithoutRefundClaimsNestedInput = {
+  create?: Prisma.XOR<Prisma.CampaignCreateWithoutRefundClaimsInput, Prisma.CampaignUncheckedCreateWithoutRefundClaimsInput>
+  connectOrCreate?: Prisma.CampaignCreateOrConnectWithoutRefundClaimsInput
+  upsert?: Prisma.CampaignUpsertWithoutRefundClaimsInput
+  connect?: Prisma.CampaignWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CampaignUpdateToOneWithWhereWithoutRefundClaimsInput, Prisma.CampaignUpdateWithoutRefundClaimsInput>, Prisma.CampaignUncheckedUpdateWithoutRefundClaimsInput>
+}
+
 export type CampaignCreateWithoutDeploymentInput = {
   address: string
   creator: string
@@ -750,6 +771,7 @@ export type CampaignCreateWithoutDeploymentInput = {
   milestones?: Prisma.MilestoneCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutDeploymentInput = {
@@ -771,6 +793,7 @@ export type CampaignUncheckedCreateWithoutDeploymentInput = {
   milestones?: Prisma.MilestoneUncheckedCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionUncheckedCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteUncheckedCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutDeploymentInput = {
@@ -839,6 +862,7 @@ export type CampaignCreateWithoutMilestonesInput = {
   deployment: Prisma.DeploymentCreateNestedOneWithoutCampaignsInput
   contributions?: Prisma.ContributionCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutMilestonesInput = {
@@ -860,6 +884,7 @@ export type CampaignUncheckedCreateWithoutMilestonesInput = {
   updatedBlock: bigint | number
   contributions?: Prisma.ContributionUncheckedCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteUncheckedCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutMilestonesInput = {
@@ -897,6 +922,7 @@ export type CampaignUpdateWithoutMilestonesInput = {
   deployment?: Prisma.DeploymentUpdateOneRequiredWithoutCampaignsNestedInput
   contributions?: Prisma.ContributionUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutMilestonesInput = {
@@ -918,6 +944,7 @@ export type CampaignUncheckedUpdateWithoutMilestonesInput = {
   updatedBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   contributions?: Prisma.ContributionUncheckedUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUncheckedUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutContributionsInput = {
@@ -939,6 +966,7 @@ export type CampaignCreateWithoutContributionsInput = {
   deployment: Prisma.DeploymentCreateNestedOneWithoutCampaignsInput
   milestones?: Prisma.MilestoneCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutContributionsInput = {
@@ -960,6 +988,7 @@ export type CampaignUncheckedCreateWithoutContributionsInput = {
   updatedBlock: bigint | number
   milestones?: Prisma.MilestoneUncheckedCreateNestedManyWithoutCampaignInput
   votes?: Prisma.VoteUncheckedCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutContributionsInput = {
@@ -997,6 +1026,7 @@ export type CampaignUpdateWithoutContributionsInput = {
   deployment?: Prisma.DeploymentUpdateOneRequiredWithoutCampaignsNestedInput
   milestones?: Prisma.MilestoneUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutContributionsInput = {
@@ -1018,6 +1048,7 @@ export type CampaignUncheckedUpdateWithoutContributionsInput = {
   updatedBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   milestones?: Prisma.MilestoneUncheckedUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUncheckedUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateWithoutVotesInput = {
@@ -1039,6 +1070,7 @@ export type CampaignCreateWithoutVotesInput = {
   deployment: Prisma.DeploymentCreateNestedOneWithoutCampaignsInput
   milestones?: Prisma.MilestoneCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignUncheckedCreateWithoutVotesInput = {
@@ -1060,6 +1092,7 @@ export type CampaignUncheckedCreateWithoutVotesInput = {
   updatedBlock: bigint | number
   milestones?: Prisma.MilestoneUncheckedCreateNestedManyWithoutCampaignInput
   contributions?: Prisma.ContributionUncheckedCreateNestedManyWithoutCampaignInput
+  refundClaims?: Prisma.RefundClaimUncheckedCreateNestedManyWithoutCampaignInput
 }
 
 export type CampaignCreateOrConnectWithoutVotesInput = {
@@ -1097,6 +1130,7 @@ export type CampaignUpdateWithoutVotesInput = {
   deployment?: Prisma.DeploymentUpdateOneRequiredWithoutCampaignsNestedInput
   milestones?: Prisma.MilestoneUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutVotesInput = {
@@ -1118,6 +1152,111 @@ export type CampaignUncheckedUpdateWithoutVotesInput = {
   updatedBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
   milestones?: Prisma.MilestoneUncheckedUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUncheckedUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUncheckedUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignCreateWithoutRefundClaimsInput = {
+  address: string
+  creator: string
+  title: string
+  description: string
+  category: string
+  metadataHash: string
+  goalWei: string
+  totalRaisedWei?: string
+  releasedWei?: string
+  refundableWei?: string
+  deadline: bigint | number
+  status: string
+  currentMilestone?: number
+  createdBlock: bigint | number
+  updatedBlock: bigint | number
+  deployment: Prisma.DeploymentCreateNestedOneWithoutCampaignsInput
+  milestones?: Prisma.MilestoneCreateNestedManyWithoutCampaignInput
+  contributions?: Prisma.ContributionCreateNestedManyWithoutCampaignInput
+  votes?: Prisma.VoteCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignUncheckedCreateWithoutRefundClaimsInput = {
+  address: string
+  deploymentId: string
+  creator: string
+  title: string
+  description: string
+  category: string
+  metadataHash: string
+  goalWei: string
+  totalRaisedWei?: string
+  releasedWei?: string
+  refundableWei?: string
+  deadline: bigint | number
+  status: string
+  currentMilestone?: number
+  createdBlock: bigint | number
+  updatedBlock: bigint | number
+  milestones?: Prisma.MilestoneUncheckedCreateNestedManyWithoutCampaignInput
+  contributions?: Prisma.ContributionUncheckedCreateNestedManyWithoutCampaignInput
+  votes?: Prisma.VoteUncheckedCreateNestedManyWithoutCampaignInput
+}
+
+export type CampaignCreateOrConnectWithoutRefundClaimsInput = {
+  where: Prisma.CampaignWhereUniqueInput
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutRefundClaimsInput, Prisma.CampaignUncheckedCreateWithoutRefundClaimsInput>
+}
+
+export type CampaignUpsertWithoutRefundClaimsInput = {
+  update: Prisma.XOR<Prisma.CampaignUpdateWithoutRefundClaimsInput, Prisma.CampaignUncheckedUpdateWithoutRefundClaimsInput>
+  create: Prisma.XOR<Prisma.CampaignCreateWithoutRefundClaimsInput, Prisma.CampaignUncheckedCreateWithoutRefundClaimsInput>
+  where?: Prisma.CampaignWhereInput
+}
+
+export type CampaignUpdateToOneWithWhereWithoutRefundClaimsInput = {
+  where?: Prisma.CampaignWhereInput
+  data: Prisma.XOR<Prisma.CampaignUpdateWithoutRefundClaimsInput, Prisma.CampaignUncheckedUpdateWithoutRefundClaimsInput>
+}
+
+export type CampaignUpdateWithoutRefundClaimsInput = {
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  creator?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  metadataHash?: Prisma.StringFieldUpdateOperationsInput | string
+  goalWei?: Prisma.StringFieldUpdateOperationsInput | string
+  totalRaisedWei?: Prisma.StringFieldUpdateOperationsInput | string
+  releasedWei?: Prisma.StringFieldUpdateOperationsInput | string
+  refundableWei?: Prisma.StringFieldUpdateOperationsInput | string
+  deadline?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  currentMilestone?: Prisma.IntFieldUpdateOperationsInput | number
+  createdBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  updatedBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  deployment?: Prisma.DeploymentUpdateOneRequiredWithoutCampaignsNestedInput
+  milestones?: Prisma.MilestoneUpdateManyWithoutCampaignNestedInput
+  contributions?: Prisma.ContributionUpdateManyWithoutCampaignNestedInput
+  votes?: Prisma.VoteUpdateManyWithoutCampaignNestedInput
+}
+
+export type CampaignUncheckedUpdateWithoutRefundClaimsInput = {
+  address?: Prisma.StringFieldUpdateOperationsInput | string
+  deploymentId?: Prisma.StringFieldUpdateOperationsInput | string
+  creator?: Prisma.StringFieldUpdateOperationsInput | string
+  title?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  category?: Prisma.StringFieldUpdateOperationsInput | string
+  metadataHash?: Prisma.StringFieldUpdateOperationsInput | string
+  goalWei?: Prisma.StringFieldUpdateOperationsInput | string
+  totalRaisedWei?: Prisma.StringFieldUpdateOperationsInput | string
+  releasedWei?: Prisma.StringFieldUpdateOperationsInput | string
+  refundableWei?: Prisma.StringFieldUpdateOperationsInput | string
+  deadline?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  status?: Prisma.StringFieldUpdateOperationsInput | string
+  currentMilestone?: Prisma.IntFieldUpdateOperationsInput | number
+  createdBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  updatedBlock?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  milestones?: Prisma.MilestoneUncheckedUpdateManyWithoutCampaignNestedInput
+  contributions?: Prisma.ContributionUncheckedUpdateManyWithoutCampaignNestedInput
+  votes?: Prisma.VoteUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignCreateManyDeploymentInput = {
@@ -1157,6 +1296,7 @@ export type CampaignUpdateWithoutDeploymentInput = {
   milestones?: Prisma.MilestoneUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateWithoutDeploymentInput = {
@@ -1178,6 +1318,7 @@ export type CampaignUncheckedUpdateWithoutDeploymentInput = {
   milestones?: Prisma.MilestoneUncheckedUpdateManyWithoutCampaignNestedInput
   contributions?: Prisma.ContributionUncheckedUpdateManyWithoutCampaignNestedInput
   votes?: Prisma.VoteUncheckedUpdateManyWithoutCampaignNestedInput
+  refundClaims?: Prisma.RefundClaimUncheckedUpdateManyWithoutCampaignNestedInput
 }
 
 export type CampaignUncheckedUpdateManyWithoutDeploymentInput = {
@@ -1207,12 +1348,14 @@ export type CampaignCountOutputType = {
   milestones: number
   contributions: number
   votes: number
+  refundClaims: number
 }
 
 export type CampaignCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   milestones?: boolean | CampaignCountOutputTypeCountMilestonesArgs
   contributions?: boolean | CampaignCountOutputTypeCountContributionsArgs
   votes?: boolean | CampaignCountOutputTypeCountVotesArgs
+  refundClaims?: boolean | CampaignCountOutputTypeCountRefundClaimsArgs
 }
 
 /**
@@ -1246,6 +1389,13 @@ export type CampaignCountOutputTypeCountVotesArgs<ExtArgs extends runtime.Types.
   where?: Prisma.VoteWhereInput
 }
 
+/**
+ * CampaignCountOutputType without action
+ */
+export type CampaignCountOutputTypeCountRefundClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.RefundClaimWhereInput
+}
+
 
 export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   address?: boolean
@@ -1268,6 +1418,7 @@ export type CampaignSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   milestones?: boolean | Prisma.Campaign$milestonesArgs<ExtArgs>
   contributions?: boolean | Prisma.Campaign$contributionsArgs<ExtArgs>
   votes?: boolean | Prisma.Campaign$votesArgs<ExtArgs>
+  refundClaims?: boolean | Prisma.Campaign$refundClaimsArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["campaign"]>
 
@@ -1336,6 +1487,7 @@ export type CampaignInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   milestones?: boolean | Prisma.Campaign$milestonesArgs<ExtArgs>
   contributions?: boolean | Prisma.Campaign$contributionsArgs<ExtArgs>
   votes?: boolean | Prisma.Campaign$votesArgs<ExtArgs>
+  refundClaims?: boolean | Prisma.Campaign$refundClaimsArgs<ExtArgs>
   _count?: boolean | Prisma.CampaignCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CampaignIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1352,6 +1504,7 @@ export type $CampaignPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     milestones: Prisma.$MilestonePayload<ExtArgs>[]
     contributions: Prisma.$ContributionPayload<ExtArgs>[]
     votes: Prisma.$VotePayload<ExtArgs>[]
+    refundClaims: Prisma.$RefundClaimPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     address: string
@@ -1768,6 +1921,7 @@ export interface Prisma__CampaignClient<T, Null = never, ExtArgs extends runtime
   milestones<T extends Prisma.Campaign$milestonesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$milestonesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$MilestonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   contributions<T extends Prisma.Campaign$contributionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$contributionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ContributionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   votes<T extends Prisma.Campaign$votesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$votesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  refundClaims<T extends Prisma.Campaign$refundClaimsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Campaign$refundClaimsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RefundClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2281,6 +2435,30 @@ export type Campaign$votesArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.VoteScalarFieldEnum | Prisma.VoteScalarFieldEnum[]
+}
+
+/**
+ * Campaign.refundClaims
+ */
+export type Campaign$refundClaimsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RefundClaim
+   */
+  select?: Prisma.RefundClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the RefundClaim
+   */
+  omit?: Prisma.RefundClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.RefundClaimInclude<ExtArgs> | null
+  where?: Prisma.RefundClaimWhereInput
+  orderBy?: Prisma.RefundClaimOrderByWithRelationInput | Prisma.RefundClaimOrderByWithRelationInput[]
+  cursor?: Prisma.RefundClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.RefundClaimScalarFieldEnum | Prisma.RefundClaimScalarFieldEnum[]
 }
 
 /**

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Color, Quaternion, Vector3, type Mesh } from 'three';
+import { Quaternion, Vector3, type Mesh } from 'three';
 import { useRef } from 'react';
 import './FlowScene.css';
 
@@ -28,16 +28,16 @@ function Vault({ reduced }: { reduced: boolean }) {
   });
   return <group>
     <mesh ref={core}>
-      <boxGeometry args={[1.28, 1.28, 1.28]} />
-      <meshStandardMaterial color="#102b3b" emissive="#0b7f88" emissiveIntensity={0.62} metalness={0.65} roughness={0.25} wireframe />
+      <sphereGeometry args={[1.02, 64, 64]} />
+      <meshStandardMaterial color="#162451" emissive="#344fff" emissiveIntensity={0.72} metalness={0.58} roughness={0.22} />
     </mesh>
     <mesh ref={ring} rotation={[Math.PI / 2.7, 0.2, 0]}>
-      <torusGeometry args={[1.05, 0.018, 8, 96]} />
-      <meshBasicMaterial color="#61e4d0" transparent opacity={0.8} />
+      <torusGeometry args={[1.34, 0.012, 8, 128]} />
+      <meshBasicMaterial color="#69a2ff" transparent opacity={0.76} />
     </mesh>
     <mesh>
-      <icosahedronGeometry args={[0.43, 1]} />
-      <meshStandardMaterial color="#142a41" emissive="#526ed0" emissiveIntensity={0.62} metalness={0.5} roughness={0.3} />
+      <icosahedronGeometry args={[0.35, 1]} />
+      <meshStandardMaterial color="#748cff" emissive="#7776ff" emissiveIntensity={0.75} metalness={0.6} roughness={0.24} />
     </mesh>
   </group>;
 }
@@ -79,7 +79,6 @@ function Scene({ reduced }: { reduced: boolean }) {
   const milestoneVectors = useMemo(() => milestones.map((p) => new Vector3(...p)), []);
   const center = useMemo(() => new Vector3(0, 0, 0), []);
   return <>
-    <color attach="background" args={[new Color('#0b1728')]} />
     <ambientLight intensity={0.9} />
     <pointLight position={[-2, 2, 4]} color="#67e5d2" intensity={12} distance={10} />
     <pointLight position={[2, -1, 3]} color="#7a8dff" intensity={8} distance={8} />
@@ -102,7 +101,7 @@ export default function FlowScene() {
     return () => query.removeEventListener('change', update);
   }, []);
   return <div className="flow-card flow-webgl" role="img" aria-label="3D visualization of contributor funds entering an escrow vault and flowing to sequential milestones">
-    <Canvas dpr={[1, 1.4]} camera={{ position: [0, 0.08, 7.2], fov: 42 }} frameloop={reduced ? 'demand' : 'always'} gl={{ antialias: true, alpha: false, powerPreference: 'low-power' }}>
+    <Canvas dpr={[1, 1.4]} camera={{ position: [0, 0.08, 7.2], fov: 42 }} frameloop={reduced ? 'demand' : 'always'} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}>
       <Scene reduced={reduced} />
     </Canvas>
     <div className="scene-label contributors-label">CONTRIBUTORS · 03</div>

@@ -2,8 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import pptxgen from 'pptxgenjs';
 import {
-  AlignmentType, BorderStyle, Document, Footer, HeadingLevel, PageNumber, Packer,
-  Paragraph, Table, TableCell, TableRow, TextRun, WidthType,
+  AlignmentType, BorderStyle, Document, Footer, HeadingLevel, ImageRun, PageBreak, Packer,
+  Paragraph, SimpleField, Table, TableCell, TableRow, TextRun, WidthType,
 } from 'docx';
 
 const root = process.cwd();
@@ -95,22 +95,13 @@ function card(slide, x, y, w, h, title, body, accent = cyan) {
 
 // Slide 5 — verified working app capture
 {
-  const s = pptx.addSlide(); base(s, 'System working', 5); heading(s, 'From factory creation to campaign state.', 'Local browser capture · local chain 31337 · simulated ETH only');
-  const imagePath = path.join(output, 'screenshots/06-campaign-detail.png');
+  const s = pptx.addSlide(); base(s, 'System working', 5);
+  const imagePath = path.join(output, 'screenshots/08-campaign-detail-slide-crop.png');
   if (fs.existsSync(imagePath)) {
-    const png = fs.readFileSync(imagePath);
-    const imageWidth = png.readUInt32BE(16);
-    const imageHeight = png.readUInt32BE(20);
-    const scale = Math.min(7.2 / imageWidth, 4.35 / imageHeight);
-    const w = imageWidth * scale;
-    const h = imageHeight * scale;
-    s.addImage({ path: imagePath, x: 0.68 + (7.2 - w) / 2, y: 2.35 + (4.35 - h) / 2, w, h });
+    s.addText('GENUINE LOCAL APP CAPTURE · VERIFIED CAMPAIGN METADATA · LOCAL TEST CHAIN', { x: 0.65, y: 0.97, w: 11.7, h: 0.22, fontSize: 9, charSpacing: 0.7, color: cyan, margin: 0 });
+    s.addImage({ path: imagePath, x: 0.55, y: 1.25, w: 12.25, h: 5.6 });
   }
-  else s.addText('Screenshot asset missing — run npm test to capture it.', { x: 0.8, y: 3, w: 6.5, h: 1, color: 'FF8888', fontSize: 14 });
-  card(s, 8.15, 2.45, 4.42, 1.12, '1  Create', 'Factory deploys a separate escrow.', cyan);
-  card(s, 8.15, 3.78, 4.42, 1.12, '2  Contribute + evidence', 'Wallet signs; contract stores rules and digest.', blue);
-  card(s, 8.15, 5.11, 4.42, 1.12, '3  Vote → release or refund', 'Contract resolves weighted vote and claims.', 'B49AFF');
-  s.addText('8 browser tests passed · 9 contract tests passed · 17 API tests passed', { x: 0.8, y: 6.75, w: 11.3, h: 0.24, fontSize: 9, color: cyan, margin: 0 });
+  else s.addText('Screenshot asset missing — capture a genuine local campaign detail view.', { x: 0.8, y: 3, w: 11, h: 1, color: 'FF8888', fontSize: 14 });
 }
 
 // Slide 6 — conclusion
@@ -118,11 +109,16 @@ function card(slide, x, y, w, h, title, body, accent = cyan) {
   const s = pptx.addSlide(); base(s, 'Conclusion and future scope', 6); heading(s, 'Transparent rules — with honest limits.', 'What the prototype demonstrates and what it does not claim.');
   card(s, 0.72, 2.45, 3.8, 2.65, 'Demonstrated', 'Independent escrow · sequential milestones · weighted voting · fixed-pool refunds · local browser/API tests.', cyan);
   card(s, 4.78, 2.45, 3.8, 2.65, 'Limitations', 'Local prototype · not audited · hash proves byte integrity, not truth · larger contributors carry more voting weight.', blue);
-  card(s, 8.84, 2.45, 3.8, 2.65, 'Next work', 'Finish materialized indexing and reorg replay · complete evidence E2E · accessibility and independent review.', 'B49AFF');
+  card(s, 8.84, 2.45, 3.8, 2.65, 'Next work', 'Durable sessions · production-grade storage and indexing · accessibility, fuzz tests, independent review.', 'B49AFF');
   s.addText('Not suitable for real funds or public deployment.', { x: 0.82, y: 5.85, w: 11.6, h: 0.36, fontSize: 14, bold: true, color: cyan, align: 'center', margin: 0 });
 }
 
-await pptx.writeFile({ fileName: path.join(output, 'FUNDFLOW_6_SLIDES.pptx') });
+if (process.argv.includes('--generate-slides')) {
+  const slidesOutputIndex = process.argv.indexOf('--slides-output');
+  const slidesOutput = slidesOutputIndex >= 0 ? path.resolve(process.argv[slidesOutputIndex + 1]) : path.join(output, 'FUNDFLOW_6_SLIDES.pptx');
+  fs.mkdirSync(path.dirname(slidesOutput), { recursive: true });
+  await pptx.writeFile({ fileName: slidesOutput });
+}
 
 // Produce an editable DOCX report from the maintained Markdown report source.
 const markdown = fs.readFileSync(path.join(root, 'docs/academic/PROJECT_REPORT.md'), 'utf8');
@@ -132,9 +128,39 @@ const bodyRun = (text) => new TextRun({ text: clean(text), font: 'Times New Roma
 function clean(text) { return text.replace(/\*\*/g, '').replace(/\*/g, '').replace(/`/g, '').replace(/\[(.*?)\]\((.*?)\)/g, '$1'); }
 const border = { style: BorderStyle.SINGLE, size: 1, color: 'B8C3D1' };
 const tableBorders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
+const diagramCaptions = {
+  1:['6.1','System Architecture'],2:['5.1','Use-Case Diagram'],3:['5.2','DFD Level 0 — Context Diagram'],
+  4:['5.3','DFD Level 1 — Campaign Flow'],5:['5.4','Entity Relationship Diagram — Projection Schema'],
+  6:['6.3','Smart-Contract Architecture'],7:['5.6','Campaign State Diagram'],8:['5.5','Milestone Activity'],
+  9:['6.4','Milestone Voting Sequence'],10:['6.5','Refund Sequence'],11:['6.6','Evidence Verification Sequence'],
+  12:['6.2','FundFlow Contract Class Diagram'],
+};
+function figureImage(assetNumber) {
+  const folder = path.join(root, 'docs/academic/diagrams/rendered');
+  const [captionNumber, title] = diagramCaptions[assetNumber];
+  const svg = fs.readFileSync(path.join(folder, `figure-1-${assetNumber}.svg`));
+  const png = fs.readFileSync(path.join(folder, `figure-1-${assetNumber}.png`));
+  const width = Math.min(600, png.readUInt32BE(16));
+  const height = Math.round(width * png.readUInt32BE(20) / png.readUInt32BE(16));
+  children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'svg', data: svg, fallback: { type: 'png', data: png }, transformation: { width, height }, altText: { title: `Figure ${captionNumber}`, description: title } })] }));
+  children.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { after: 160 }, children: [new TextRun({ text: `Figure ${captionNumber} — ${title}`, font: 'Times New Roman', size: 22, bold: true })] }));
+}
+function screenshotImage(file, caption) {
+  const image = fs.readFileSync(path.join(root, 'presentation/screenshots', file));
+  const rawWidth = image.readUInt32BE(16), rawHeight = image.readUInt32BE(20);
+  const scale = Math.min(600 / rawWidth, 430 / rawHeight);
+  children.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { before: 120, after: 60 }, children: [new ImageRun({ type: 'png', data: image, transformation: { width: Math.round(rawWidth * scale), height: Math.round(rawHeight * scale) }, altText: { title: caption, description: 'Genuine local application screenshot captured with Playwright.' } })] }));
+  children.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { after: 160 }, children: [new TextRun({ text: caption, font: 'Times New Roman', size: 22, bold: true })] }));
+}
+const pageStartHeadings = new Set(['Certificate template','Declaration','Acknowledgement','Abstract','Contents','List of Figures','List of Tables','1. Synopsis','2. Technical Keywords','3. Introduction','4. Problem Definition and Scope','5. Software Requirement Specification','6. Detailed Design Document Using Appendix A and B','7. Project Implementation','8. Software Testing','References','Appendix A. Figures and genuine screenshots','Appendix B. Test cases']);
 for (let i = 0; i < lines.length;) {
   const line = lines[i].trim();
   if (!line || line.startsWith('>')) { i++; continue; }
+  const standaloneTableCaption = /^\*\*(Table\s+[A-Z]?\d+(?:\.\d+)?)\s+[—–-]\s*(.*?)\*\*$/.exec(line);
+  if (standaloneTableCaption) {
+    children.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 }, children: [new TextRun({ text: `${standaloneTableCaption[1]} — ${standaloneTableCaption[2]}`, font: 'Times New Roman', size: 22, bold: true })] }));
+    i++; continue;
+  }
   if (line.startsWith('```')) { i++; while (i < lines.length && !lines[i].startsWith('```')) i++; i++; continue; }
   if (line.startsWith('|')) {
     const rows = [];
@@ -144,23 +170,32 @@ for (let i = 0; i < lines.length;) {
       i++;
     }
     if (rows.length) {
+      const caption = rows[0]?.[0]?.match(/^(Table\s+[A-Z]?\d+(?:\.\d+)?)\s+[—–-]\s*(.*)$/);
+      if (caption) {
+        children.push(new Paragraph({ alignment: AlignmentType.CENTER, keepNext: true, spacing: { before: 120, after: 60 }, children: [new TextRun({ text: `${caption[1]} — ${caption[2]}`, font: 'Times New Roman', size: 22, bold: true })] }));
+        rows[0][0] = caption[1].startsWith('Table B') ? 'Test ID' : 'Check';
+      }
       const count = Math.max(...rows.map((row) => row.length));
       const widths = Array(count).fill(Math.floor(9000 / count));
       const tableRows = rows.map((row, r) => new TableRow({ children: Array.from({ length: count }, (_, col) => new TableCell({
         width: { size: widths[col], type: WidthType.DXA },
         shading: r === 0 ? { fill: 'E7EEF7' } : undefined,
-        children: [new Paragraph({ alignment: AlignmentType.LEFT, spacing: { line: 280 }, children: [new TextRun({ text: clean(row[col] ?? ''), font: 'Times New Roman', size: 20, bold: r === 0 })] })],
+        children: [new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360 }, children: [new TextRun({ text: clean(row[col] ?? ''), font: 'Times New Roman', size: 24, bold: r === 0 })] })],
       })) }));
       children.push(new Table({ width: { size: 9000, type: WidthType.DXA }, columnWidths: widths, rows: tableRows, borders: tableBorders }));
       children.push(new Paragraph({ text: '', spacing: { after: 80 } }));
     }
     continue;
   }
-  const h = /^(#{1,3})\s+(.*)$/.exec(line);
+  const h = /^(#{1,4})\s+(.*)$/.exec(line);
   if (h) {
     const level = h[1].length;
     const title = clean(h[2]);
-    children.push(new Paragraph({ heading: level === 1 ? HeadingLevel.HEADING_1 : level === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3, keepNext: true, spacing: { before: level === 1 ? 300 : 200, after: 120, line: 360 }, children: [new TextRun({ text: title, font: 'Times New Roman', size: level === 1 ? 32 : level === 2 ? 28 : 24, bold: true, color: '15243A' })] }));
+    const chapterHeading = level === 2 && /^\d+\.\s/.test(title);
+    const coverTitle = level === 1 && title === 'FundFlow Project Report';
+    const documentLevel = chapterHeading ? 1 : Math.min(level, 3);
+    if (pageStartHeadings.has(title)) children.push(new Paragraph({ children: [new PageBreak()] }));
+    children.push(new Paragraph({ heading: documentLevel === 1 ? HeadingLevel.HEADING_1 : documentLevel === 2 ? HeadingLevel.HEADING_2 : HeadingLevel.HEADING_3, alignment: coverTitle ? AlignmentType.CENTER : undefined, keepNext: true, spacing: { before: coverTitle ? 720 : documentLevel === 1 ? 300 : 200, after: coverTitle ? 240 : 120, line: 360 }, children: [new TextRun({ text: title, font: 'Times New Roman', size: coverTitle ? 40 : documentLevel === 1 ? 32 : 28, bold: true, color: '15243A' })] }));
     i++; continue;
   }
   const list = /^([-*]|\d+\.)\s+(.*)$/.exec(line);
@@ -171,12 +206,41 @@ for (let i = 0; i < lines.length;) {
   }
   if (line.startsWith('---')) { i++; continue; }
   children.push(new Paragraph({ alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 120 }, children: [bodyRun(line)] }));
+  if (line.includes('Figure 6.1 summarizes')) figureImage(1);
+  if (line.includes('Figure 5.1 shows')) figureImage(2);
+  if (line.includes('Figure 5.2 presents')) figureImage(3);
+  if (line.includes('Figure 5.3 presents')) figureImage(4);
+  if (line.includes('Figure 5.4 shows')) figureImage(5);
+  if (line.includes('Figure 6.2 presents')) figureImage(12);
+  if (line.includes('Figure 6.3 shows')) figureImage(6);
+  if (line.includes('Figure 5.6 shows')) figureImage(7);
+  if (line.includes('Figure 5.5 shows')) figureImage(8);
+  if (line.includes('Figure 6.4 shows')) figureImage(9);
+  if (line.includes('Figure 6.5 shows')) figureImage(10);
+  if (line.includes('Figure 6.6 shows')) figureImage(11);
+  if (line.startsWith('The editable Mermaid design sources')) {
+    [
+      ['01-landing.png','Figure A.1 — FundFlow landing page (local Playwright capture)'],
+      ['02-campaign-explorer.png','Figure A.2 — Campaign explorer (local Playwright capture)'],
+      ['03-campaign-creation.png','Figure A.3 — Campaign creation wizard (local Playwright capture)'],
+      ['04-wallet-connected.png','Figure A.4 — Connected local wallet (local Playwright capture)'],
+      ['05-wallet-dashboard.png','Figure A.5 — Local wallet dashboard (local Playwright capture)'],
+      ['06-campaign-detail.png','Figure A.6 — Campaign detail (local Playwright capture)'],
+      ['07-evidence-verification.png','Figure A.7 — Evidence verification (local Playwright capture)'],
+    ].forEach(([file, caption]) => screenshotImage(file, caption));
+  }
   i++;
 }
 const report = new Document({
   creator: 'FundFlow project', title: 'FundFlow Project Report', subject: 'Milestone escrow crowdfunding',
-  styles: { default: { document: { run: { font: 'Times New Roman', size: 24 }, paragraph: { alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 120 } } } } },
-  sections: [{ properties: { page: { margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 } } }, footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'Page ', font: 'Times New Roman', size: 20 }), PageNumber.CURRENT] })] }) }, children }],
+  styles: { default: { document: { run: { font: 'Times New Roman', size: 24 }, paragraph: { alignment: AlignmentType.JUSTIFIED, spacing: { line: 360, after: 120 } } }, paragraphStyles: [
+    { id: 'Heading1', name: 'Heading 1', run: { font: 'Times New Roman', size: 32, bold: true }, paragraph: { alignment: AlignmentType.LEFT, spacing: { before: 300, after: 120, line: 360 }, keepNext: true } },
+    { id: 'Heading2', name: 'Heading 2', run: { font: 'Times New Roman', size: 28, bold: true }, paragraph: { alignment: AlignmentType.LEFT, spacing: { before: 240, after: 100, line: 360 }, keepNext: true } },
+    { id: 'Heading3', name: 'Heading 3', run: { font: 'Times New Roman', size: 28, bold: true }, paragraph: { alignment: AlignmentType.LEFT, spacing: { before: 200, after: 80, line: 360 }, keepNext: true } },
+  ] } },
+  sections: [{ properties: { page: { margin: { top: 1134, right: 1134, bottom: 1134, left: 1134 } } }, footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: 'Page ', font: 'Times New Roman', size: 20 }), new SimpleField('PAGE', '1')] })] }) }, children }],
 });
-fs.writeFileSync(path.join(root, 'docs/academic/FUNDFLOW_PROJECT_REPORT.docx'), await Packer.toBuffer(report));
-console.log('Generated exactly 6 slides and a formatted editable report.');
+const outputIndex = process.argv.indexOf('--output');
+const docxOutput = outputIndex >= 0 ? path.resolve(process.argv[outputIndex + 1]) : path.join(root, 'docs/academic/FUNDFLOW_PROJECT_REPORT.docx');
+fs.writeFileSync(docxOutput, await Packer.toBuffer(report));
+console.log(`Generated the editable report.${process.argv.includes('--generate-slides') ? ' Regenerated the six-slide presentation.' : ' Pass --generate-slides to explicitly regenerate the presentation.'}`);

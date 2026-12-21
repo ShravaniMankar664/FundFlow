@@ -1,6 +1,6 @@
 # FundFlow Security Threat Model
 
-**Status:** rules approved; local implementation remains in progress. On 18 Dec 2026, the full run passed 9 contract tests, 17 API tests, and 8 browser tests. These tests do not constitute an independent security audit. Production-only npm audit reported zero vulnerabilities; the full audit still reports 12 high-severity development dependency paths through Hardhat 3's Zod 3 dependency (`GHSA-mrhx-c7xc-m3w5`). npm's suggested fix downgrades Hardhat to major version 2, so it was not applied. The project is not suitable for real funds.
+**Status:** rules are implemented in the local prototype. The latest recorded full run passed 9 contract tests, 18 API tests, and 12 browser tests. These tests do not constitute an independent security audit. Production-only npm audit reported zero vulnerabilities; the full audit reports 12 high-severity development dependency paths through Hardhat 3's Zod 3 dependency (`GHSA-mrhx-c7xc-m3w5`). npm's suggested fix downgrades Hardhat to major version 2, so it was not applied. The project is not suitable for real funds.
 
 ## Assets
 

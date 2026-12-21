@@ -6,8 +6,8 @@ import { campaignFactoryAbi, localDeployment } from "@fundflow/contract-interfac
 const localChain = defineChain({ id: 31337, name: "FundFlow Local", nativeCurrency: { name: "Test Ether", symbol: "ETH", decimals: 18 }, rpcUrls: { default: { http: ["http://127.0.0.1:8545"] } } });
 const client = createPublicClient({ chain: localChain, transport: http() });
 
-function localDateTimeAfter(hours: number) {
-  const date = new Date(Date.now() + hours * 60 * 60 * 1000);
+function localDateTimeAfter(hours: number, baseTime = Date.now()) {
+  const date = new Date(baseTime + hours * 60 * 60 * 1000);
   const pad = (value: number) => String(value).padStart(2, "0");
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
@@ -16,19 +16,25 @@ test("creates a campaign with the connected local account and waits for its rece
   await connectLocalWallet(page);
   await page.goto("/campaigns/new");
   await page.getByRole("button", { name: /connect wallet/i }).click();
-  await expect(page.getByText(/0xf39f/i)).toBeVisible();
+  await page.getByRole("button", { name: /injected|metamask/i }).click();
+  await expect(page.getByText(/0xf39f/i).first()).toBeVisible();
 
   await page.getByLabel("Campaign title").fill("Local demo campaign");
   await page.getByLabel("Description").fill("A local chain campaign for an end-to-end FundFlow transaction test.");
   await page.getByRole("button", { name: /continue/i }).click();
   await page.getByLabel("Goal in ETH").fill("1");
-  await page.getByLabel("Funding deadline").fill(localDateTimeAfter(2));
+  const latestBlock = await client.getBlock({ blockTag: "latest" });
+  // Hardhat can retain a next-block timestamp beyond its latest mined block.
+  // Keep the requested deadline comfortably beyond both clocks for this test.
+  await page.getByLabel("Funding deadline").fill(localDateTimeAfter(48, Math.max(Date.now(), Number(latestBlock.timestamp) * 1000)));
   await page.getByRole("button", { name: /continue/i }).click();
   await page.getByLabel("Milestone 1 name").fill("Prototype");
   await page.getByRole("button", { name: /continue/i }).click();
-  await expect(page.getByText("Total: 10000 / 10,000")).toBeVisible();
+  await expect(page.getByText("Allocation total")).toBeVisible();
+  await expect(page.getByText("100.00%")).toBeVisible();
   await page.getByRole("button", { name: /continue/i }).click();
-  await expect(page.getByText(/metadata hash:/i)).toBeVisible();
+  await expect(page.getByRole("heading", { name: /review your campaign/i })).toBeVisible();
+  await expect(page.getByText("Local demo campaign", { exact: true })).toBeVisible();
   await page.getByRole("button", { name: /continue/i }).click();
   await expect(page.getByText(/wallet confirmation/i)).toBeVisible();
   await page.getByRole("button", { name: /review, sign & confirm/i }).click();

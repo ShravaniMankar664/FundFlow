@@ -103,3 +103,20 @@ export async function rollbackAfterBlock(db: PrismaClient, deploymentId: string,
     await tx.deployment.update({ where: { id: deploymentId }, data: { indexedThrough: ancestor, indexedBlockHash: block?.hash ?? null } });
   });
 }
+
+/** Clear a deployment's raw history and projections while retaining its identity and metadata drafts. */
+export async function resetIndexedDeployment(db: PrismaClient, deploymentId: string) {
+  return db.$transaction(async (tx) => {
+    const deployment = await tx.deployment.findUniqueOrThrow({ where: { id: deploymentId } });
+    await tx.vote.deleteMany({ where: { campaign: { deploymentId } } });
+    await tx.contribution.deleteMany({ where: { campaign: { deploymentId } } });
+    await tx.refundClaim.deleteMany({ where: { campaign: { deploymentId } } });
+    await tx.milestone.deleteMany({ where: { campaign: { deploymentId } } });
+    await tx.campaign.deleteMany({ where: { deploymentId } });
+    await tx.chainEvent.deleteMany({ where: { deploymentId } });
+    await tx.block.deleteMany({ where: { deploymentId } });
+    const indexedThrough = deployment.deploymentBlock - 1n;
+    await tx.deployment.update({ where: { id: deploymentId }, data: { indexedThrough, indexedBlockHash: null } });
+    return { indexedThrough };
+  });
+}

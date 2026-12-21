@@ -116,7 +116,7 @@ Read these topics in order. `LEARNING_GUIDE.md` gives the larger picture; this c
 
 ## 29. How does event indexing work?
 
-**Simple idea / analogy:** An indexer reads block receipts into tables so the site can search history. **FundFlow:** scanner stores raw logs and block hashes, then can roll back after a reorg. **File/code:** `apps/api/src/indexer/scanner.ts`, `scanDeployment()`. **Viva:** “The current scanner is a raw event/checkpoint foundation; full projection materialization and reset acceptance tests remain unfinished.”
+**Simple idea / analogy:** An indexer reads block receipts into tables so the site can search history. **FundFlow:** scanner stores raw logs and block hashes, rebuilds campaign/activity projections, and rolls back after a reorg. **File/code:** `apps/api/src/indexer/scanner.ts`, `scanDeployment()`. **Viva:** “The scanner rebuilds display projections from canonical logs; SQLite is a local read model and the escrow remains authoritative.”
 
 ## 30. How is evidence hashed and verified?
 

@@ -58,6 +58,7 @@ export const ModelName = {
   Milestone: 'Milestone',
   Contribution: 'Contribution',
   Vote: 'Vote',
+  RefundClaim: 'RefundClaim',
   CampaignDraft: 'CampaignDraft',
   EvidenceFile: 'EvidenceFile'
 } as const
@@ -176,6 +177,7 @@ export const VoteScalarFieldEnum = {
   campaignAddress: 'campaignAddress',
   walletAddress: 'walletAddress',
   milestoneNumber: 'milestoneNumber',
+  attempt: 'attempt',
   support: 'support',
   weightWei: 'weightWei',
   transactionHash: 'transactionHash',
@@ -184,6 +186,19 @@ export const VoteScalarFieldEnum = {
 } as const
 
 export type VoteScalarFieldEnum = (typeof VoteScalarFieldEnum)[keyof typeof VoteScalarFieldEnum]
+
+
+export const RefundClaimScalarFieldEnum = {
+  id: 'id',
+  campaignAddress: 'campaignAddress',
+  walletAddress: 'walletAddress',
+  amountWei: 'amountWei',
+  transactionHash: 'transactionHash',
+  logIndex: 'logIndex',
+  blockNumber: 'blockNumber'
+} as const
+
+export type RefundClaimScalarFieldEnum = (typeof RefundClaimScalarFieldEnum)[keyof typeof RefundClaimScalarFieldEnum]
 
 
 export const CampaignDraftScalarFieldEnum = {

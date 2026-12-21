@@ -97,6 +97,14 @@ evidenceRoutes.get("/file/:id", async (req, res) => {
   if (!/^[0-9a-f-]{36}$/i.test(req.params.id)) return res.status(404).json({ error: "Evidence file not found." });
   const evidence = await database.evidenceFile.findUnique({ where: { id: req.params.id } });
   if (!evidence) return res.status(404).json({ error: "Evidence file not found." });
+  try {
+    const milestone = await chainClient.readContract({ address: getAddress(evidence.campaignAddress), abi: fundFlowEscrowAbi, functionName: "milestone", args: [BigInt(evidence.milestoneNumber)] });
+    if (milestone.evidenceHash.toLowerCase() !== evidence.sha256.toLowerCase() || milestone.evidenceReference !== `/api/evidence/file/${evidence.id}`) {
+      return res.status(404).json({ error: "Evidence is not the file currently committed by this campaign milestone." });
+    }
+  } catch {
+    return res.status(404).json({ error: "Evidence commitment is unavailable on the configured chain." });
+  }
   const extension = extname(evidence.id) || ({ "image/png": ".png", "image/jpeg": ".jpg", "image/webp": ".webp", "application/pdf": ".pdf", "text/plain": ".txt" } as Record<string, string>)[evidence.mediaType];
   const path = resolve(storageDirectory, `${evidence.id}${extension}`);
   if (!path.startsWith(`${storageDirectory}/`)) return res.status(404).json({ error: "Evidence file not found." });
@@ -105,10 +113,39 @@ evidenceRoutes.get("/file/:id", async (req, res) => {
     if (createEvidenceHash(bytes) !== evidence.sha256) return res.status(409).json({ error: "Stored file integrity check failed." });
     res.setHeader("Content-Type", evidence.mediaType);
     res.setHeader("Content-Length", String(evidence.byteSize));
-    res.setHeader("Content-Disposition", "inline");
+    res.setHeader("Content-Disposition", `attachment; filename="fundflow-evidence${extension}"`);
     res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("Content-Security-Policy", "default-src 'none'; sandbox");
     return res.send(bytes);
   } catch {
     return res.status(404).json({ error: "Evidence file is unavailable." });
+  }
+});
+
+/** Return local evidence records only when their digest and reference match the live escrow commitment. */
+evidenceRoutes.get("/:campaignAddress/:milestoneNumber", async (req, res) => {
+  const candidate = String(req.params.campaignAddress);
+  const milestoneNumber = Number(req.params.milestoneNumber);
+  if (!/^0x[a-fA-F0-9]{40}$/.test(candidate) || !Number.isInteger(milestoneNumber) || milestoneNumber < 0 || milestoneNumber > 9) {
+    return res.status(400).json({ error: "Campaign address or milestone number is invalid." });
+  }
+  try {
+    const escrow = getAddress(candidate);
+    const milestone = await chainClient.readContract({ address: escrow, abi: fundFlowEscrowAbi, functionName: "milestone", args: [BigInt(milestoneNumber)] });
+    const commitment = milestone.evidenceHash.toLowerCase();
+    const files = await database.evidenceFile.findMany({
+      where: { campaignAddress: escrow.toLowerCase(), milestoneNumber },
+      orderBy: { createdAt: "desc" },
+      select: { id: true, sha256: true, mediaType: true, byteSize: true, createdAt: true },
+    });
+    return res.json({
+      campaignAddress: escrow.toLowerCase(), milestoneNumber, attempt: milestone.attempts,
+      committedHash: commitment === `0x${"0".repeat(64)}` ? null : commitment,
+      evidenceReference: milestone.evidenceReference,
+      files: files.map((file) => ({ ...file, reference: `/api/evidence/file/${file.id}`, matchesCommitment: file.sha256.toLowerCase() === commitment && milestone.evidenceReference === `/api/evidence/file/${file.id}` })),
+      integrityMeaning: "A matching digest confirms file bytes only; it does not prove that the evidence is truthful or that real-world work is complete.",
+    });
+  } catch {
+    return res.status(404).json({ error: "Campaign or milestone is unavailable on the configured chain." });
   }
 });

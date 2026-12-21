@@ -1,6 +1,7 @@
 import { randomBytes, createHash } from "node:crypto";
 import type { Request, Response, NextFunction } from "express";
 import { verifyMessage, getAddress } from "viem";
+import { allowedWebOrigins, isAllowedWebOrigin } from "./origins.js";
 
 type Nonce = { value: string; expires: number };
 type Session = { address: `0x${string}`; expires: number; csrf: string };
@@ -43,10 +44,13 @@ export function authRoutes(app: import("express").Express) {
     nonces.delete(address.toLowerCase());
     if (!pending || pending.expires < Date.now()) return res.status(401).json({ error: "Nonce is missing or expired." });
     const siwe = parseSiwe(message);
-    const origin = new URL(process.env.WEB_ORIGIN ?? "http://localhost:5173");
+    const messageOrigin = allowedWebOrigins.find((candidate) => {
+      const origin = new URL(candidate);
+      return origin.host === siwe?.domain && origin.origin === siwe?.uri;
+    });
     const expires = siwe?.expirationTime ? Date.parse(siwe.expirationTime) : NaN;
     const issuedAt = siwe?.issuedAt ? Date.parse(siwe.issuedAt) : NaN;
-    if (!siwe || siwe.domain !== origin.host || siwe.uri !== origin.origin || siwe.address?.toLowerCase() !== address.toLowerCase() || siwe.version !== "1" || siwe.chainId !== (process.env.CHAIN_ID ?? "31337") || siwe.nonce !== pending.value || !Number.isFinite(issuedAt) || issuedAt > Date.now() || !Number.isFinite(expires) || expires <= Date.now()) return res.status(401).json({ error: "SIWE fields do not match this session, domain, chain, or expiry." });
+    if (!siwe || !messageOrigin || siwe.address?.toLowerCase() !== address.toLowerCase() || siwe.version !== "1" || siwe.chainId !== (process.env.CHAIN_ID ?? "31337") || siwe.nonce !== pending.value || !Number.isFinite(issuedAt) || issuedAt > Date.now() || !Number.isFinite(expires) || expires <= Date.now()) return res.status(401).json({ error: "SIWE fields do not match this session, domain, chain, or expiry." });
     try {
       const valid = await verifyMessage({ address: getAddress(address), message, signature: signature as `0x${string}` });
       if (!valid) return res.status(401).json({ error: "Wallet signature is invalid." });
@@ -87,6 +91,7 @@ export function requireSession(req: Request, res: Response, next: NextFunction) 
 }
 export function requireCsrf(req: Request, res: Response, next: NextFunction) {
   const session = sessionFrom(req);
-  if (!session || req.get("origin") !== (process.env.WEB_ORIGIN ?? "http://localhost:5173") || req.get("x-csrf-token") !== session.csrf) return res.status(403).json({ error: "CSRF validation failed." });
+  const origin = req.get("origin") ?? "";
+  if (!session || !isAllowedWebOrigin(origin) || req.get("x-csrf-token") !== session.csrf) return res.status(403).json({ error: "CSRF validation failed." });
   next();
 }

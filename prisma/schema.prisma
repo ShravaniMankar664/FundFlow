@@ -73,6 +73,7 @@ model Campaign {
   milestones       Milestone[]
   contributions    Contribution[]
   votes            Vote[]
+  refundClaims     RefundClaim[]
   @@index([deploymentId, status, createdBlock])
   @@index([creator, createdBlock])
   @@index([category, status])
@@ -117,13 +118,27 @@ model Vote {
   campaignAddress String
   walletAddress   String
   milestoneNumber Int
+  attempt         Int @default(1)
   support         Boolean
   weightWei       String
   transactionHash String
   logIndex        Int
   blockNumber     BigInt
   campaign        Campaign @relation(fields: [campaignAddress], references: [address], onDelete: Cascade)
-  @@unique([campaignAddress, milestoneNumber, walletAddress])
+  @@unique([campaignAddress, milestoneNumber, attempt, walletAddress])
+  @@unique([campaignAddress, transactionHash, logIndex])
+  @@index([walletAddress, blockNumber])
+}
+
+model RefundClaim {
+  id              String @id
+  campaignAddress String
+  walletAddress   String
+  amountWei       String
+  transactionHash String
+  logIndex        Int
+  blockNumber     BigInt
+  campaign        Campaign @relation(fields: [campaignAddress], references: [address], onDelete: Cascade)
   @@unique([campaignAddress, transactionHash, logIndex])
   @@index([walletAddress, blockNumber])
 }

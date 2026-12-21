@@ -404,6 +404,7 @@ export const ModelName = {
   Milestone: 'Milestone',
   Contribution: 'Contribution',
   Vote: 'Vote',
+  RefundClaim: 'RefundClaim',
   CampaignDraft: 'CampaignDraft',
   EvidenceFile: 'EvidenceFile'
 } as const
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "deployment" | "block" | "chainEvent" | "campaign" | "milestone" | "contribution" | "vote" | "campaignDraft" | "evidenceFile"
+    modelProps: "deployment" | "block" | "chainEvent" | "campaign" | "milestone" | "contribution" | "vote" | "refundClaim" | "campaignDraft" | "evidenceFile"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -943,6 +944,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    RefundClaim: {
+      payload: Prisma.$RefundClaimPayload<ExtArgs>
+      fields: Prisma.RefundClaimFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.RefundClaimFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.RefundClaimFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        findFirst: {
+          args: Prisma.RefundClaimFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.RefundClaimFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        findMany: {
+          args: Prisma.RefundClaimFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>[]
+        }
+        create: {
+          args: Prisma.RefundClaimCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        createMany: {
+          args: Prisma.RefundClaimCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.RefundClaimCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>[]
+        }
+        delete: {
+          args: Prisma.RefundClaimDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        update: {
+          args: Prisma.RefundClaimUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        deleteMany: {
+          args: Prisma.RefundClaimDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.RefundClaimUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.RefundClaimUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>[]
+        }
+        upsert: {
+          args: Prisma.RefundClaimUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$RefundClaimPayload>
+        }
+        aggregate: {
+          args: Prisma.RefundClaimAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateRefundClaim>
+        }
+        groupBy: {
+          args: Prisma.RefundClaimGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RefundClaimGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.RefundClaimCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.RefundClaimCountAggregateOutputType> | number
+        }
+      }
+    }
     CampaignDraft: {
       payload: Prisma.$CampaignDraftPayload<ExtArgs>
       fields: Prisma.CampaignDraftFieldRefs
@@ -1228,6 +1303,7 @@ export const VoteScalarFieldEnum = {
   campaignAddress: 'campaignAddress',
   walletAddress: 'walletAddress',
   milestoneNumber: 'milestoneNumber',
+  attempt: 'attempt',
   support: 'support',
   weightWei: 'weightWei',
   transactionHash: 'transactionHash',
@@ -1236,6 +1312,19 @@ export const VoteScalarFieldEnum = {
 } as const
 
 export type VoteScalarFieldEnum = (typeof VoteScalarFieldEnum)[keyof typeof VoteScalarFieldEnum]
+
+
+export const RefundClaimScalarFieldEnum = {
+  id: 'id',
+  campaignAddress: 'campaignAddress',
+  walletAddress: 'walletAddress',
+  amountWei: 'amountWei',
+  transactionHash: 'transactionHash',
+  logIndex: 'logIndex',
+  blockNumber: 'blockNumber'
+} as const
+
+export type RefundClaimScalarFieldEnum = (typeof RefundClaimScalarFieldEnum)[keyof typeof RefundClaimScalarFieldEnum]
 
 
 export const CampaignDraftScalarFieldEnum = {
@@ -1486,6 +1575,7 @@ export type GlobalOmitConfig = {
   milestone?: Prisma.MilestoneOmit
   contribution?: Prisma.ContributionOmit
   vote?: Prisma.VoteOmit
+  refundClaim?: Prisma.RefundClaimOmit
   campaignDraft?: Prisma.CampaignDraftOmit
   evidenceFile?: Prisma.EvidenceFileOmit
 }

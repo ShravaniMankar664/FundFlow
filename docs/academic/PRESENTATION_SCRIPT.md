@@ -20,7 +20,7 @@ I will demonstrate the running local application. First, I connect a local test 
 The evidence digest detects whether file bytes match the committed digest. It cannot prove that a document is truthful or that real-world work was completed. The local demo illustrates contract behavior; it is not a production deployment.
 
 ## Slide 6 — Conclusion (60 seconds)
-FundFlow demonstrates isolated escrow, staged release, contribution-weighted voting and on-chain refund rules. Its main limitation is that real-world evidence still requires human judgment, and contribution-weighted voting gives larger contributors more influence. This version is a local academic prototype, not audited or suitable for real funds. Future work could improve event indexing and recovery, richer campaign metadata, accessibility, and independent security review. Thank you; I am happy to answer questions.
+FundFlow demonstrates isolated escrow, staged release, contribution-weighted voting and on-chain refund rules. Its main limitation is that real-world evidence still requires human judgment, and contribution-weighted voting gives larger contributors more influence. This version is a local academic prototype, not audited or suitable for real funds. Future work could add durable sessions, production-grade evidence/indexing operations, accessibility testing, property-based testing, and independent security review. Thank you; I am happy to answer questions.
 
 ## Demonstration timing and recovery
 
@@ -48,7 +48,7 @@ FundFlow demonstrates isolated escrow, staged release, contribution-weighted vot
 1. Open a terminal at `/home/shravani/code/FundFlow`; check Node/npm versions from the README.
 2. Terminal 1: run `npm run dev:chain` and keep the local Hardhat node open.
 3. Terminal 2: run `npm run deploy:local`; confirm it reports chain 31337.
-4. Terminal 3: copy `.env.example` to `.env` if needed, then run `npm run db:generate`, `npm run db:migrate`, and `npm run dev:api`.
+4. Terminal 3: run `cp -n .env.example .env` if `.env` does not already exist, then run `npm run db:generate`, `npm run db:migrate`, and `npm run dev:api`.
 5. Terminal 4: run `npm run dev:web`; open the printed local URL.
 6. Connect a local test wallet; verify it is on FundFlow Local (31337). Never enter a seed phrase into the app.
 7. Create a campaign, review the goal/deadline/allocation, click the transaction action, approve in the local wallet, and wait for the receipt.
@@ -56,7 +56,7 @@ FundFlow demonstrates isolated escrow, staged release, contribution-weighted vot
 9. On a rehearsed campaign with a near deadline, finalize funding, upload/commit evidence as the creator, vote as contributors, finalize the vote if needed, and withdraw the approved allocation.
 10. Use a separate rehearsed failure campaign to show refund eligibility and claim behavior. Do not wait through a 30-day/7-day live timeline during the viva.
 11. Open `/verify`, compare a file with its digest, then explain that a match proves byte integrity only.
-12. Run `npm run index:scan` and explain that current indexing stores raw logs/checkpoints; full projection rebuilding is future work.
-13. Show the genuine campaign detail screenshot or live activity, and state that the app uses simulated local ETH and is not audited.
+12. Open the campaign activity view and explain that its API is a rebuildable projection; use `npm run index:verify` to compare indexed values with live escrow reads.
+13. Show the genuine campaign detail screenshot or live indexed activity, and state that the app uses simulated local ETH and is not audited.
 
 **Recovery:** if local state is reset, rerun `npm run deploy:local`. If time is short, use screenshots from `presentation/screenshots/` and clearly distinguish them from the live demonstration.
